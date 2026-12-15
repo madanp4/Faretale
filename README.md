@@ -19,6 +19,7 @@ Faretale is a simple ride notebook for drivers who give local rides and take boo
 - **Summary:** a clear report you can download as a PDF.
 - **Recaps:** a fun weekly and monthly story of your rides.
 - **Reminders:** a reminder with a tune before each pickup, while the app is open.
+- **Animations:** a real-time driving scene (city, highway, mountains and village), plus animations when money comes in and when a ride is finished. The places are made up, not a map.
 - **Looks:** six themes, light or dark, and three text sizes.
 
 It works with no internet after the first time you open it.
@@ -39,7 +40,7 @@ No account, no ads, no tracking. What you write stays on your phone. See the sho
 
 ## Credits
 
-Fonts: Figtree, Outfit, Rubik and Atkinson Hyperlegible Next, under the SIL Open Font License 1.1.
+3D drawing: [three.js](https://threejs.org), MIT License. Fonts: Figtree, Outfit, Rubik and Atkinson Hyperlegible Next, under the SIL Open Font License 1.1.
 
 Faretale does not move money. It only writes down what was paid.
 
