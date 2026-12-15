@@ -6,9 +6,7 @@
 
 **When information leaves your phone.** Only when you choose to:
 
-- **Directions** opens Google Maps or Apple Maps with the address.
 - **Call** and **Text** open your phone and messages.
-- **Add to Phone Calendar** puts the ride in your calendar.
 - **Backup, PDF and picture** files go where you save them. A backup file holds your whole notebook, so keep it private.
 
 Those apps have their own privacy policies. If your phone makes its own backups to iCloud or Google, Faretale may be included in them.

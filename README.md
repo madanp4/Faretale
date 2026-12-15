@@ -12,13 +12,13 @@ Faretale is a simple ride notebook for drivers who give local rides and take boo
 
 ## What it does
 
-- **Rides:** write down a booking with the rider, phone number, date, time, pickup and drop-off. Up to 6 people can share a ride.
+- **Rides:** write down a booking with the rider, phone number, date, time, pickup and drop-off. Up to 6 people can share a ride. Call or text the rider in one tap.
 - **Riders:** every rider has an account with their trips, fares, notes and unpaid rides with dates.
 - **Money:** cash, Zelle, weekly tabs and advance money, with weekly and monthly totals.
 - **Miles:** type the miles once. The next time you book the same trip, they fill in by themselves.
 - **Summary:** a clear report you can download as a PDF.
 - **Recaps:** a fun weekly and monthly story of your rides.
-- **Reminders:** an alert before each pickup.
+- **Reminders:** a reminder with a tune before each pickup, while the app is open.
 - **Looks:** six themes, light or dark, and three text sizes.
 
 It works with no internet after the first time you open it.
