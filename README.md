@@ -19,6 +19,8 @@ Faretale is a simple ride notebook for drivers who give local rides and take boo
 - **Summary:** a clear report you can download as a PDF.
 - **Recaps:** a fun weekly and monthly story of your rides.
 - **Reminders:** a reminder with a tune before each pickup, while the app is open.
+- **Book ahead:** pick any day from a month view inside the app, weeks or months from now.
+- **Full-screen ride:** tap Start Ride and the whole screen becomes a drive, with Driver, Behind and Drone cameras. Tap Ride Completed at the top when you arrive.
 - **Animations:** a real-time driving scene (city, highway, mountains and village), plus animations when money comes in and when a ride is finished. The places are made up, not a map.
 - **Looks:** six themes, light or dark, and three text sizes.
 

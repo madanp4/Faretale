@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>Faretale</title>
 <meta name="claude:search" content="Faretale is a ride notebook for a driver who takes phone bookings. Book rides for one to six people, see the next pickup with call and text buttons, keep each rider's account with dated unpaid rides and advance money, and see weekly and monthly totals. Clean cards, a bold next-ride panel and six color themes, light or dark, and large type. Also shows insights, weekly and monthly recap stories, and a summary to download as a PDF. Ride log, driver ledger, mileage and fare tracker.">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#073f44">
 <meta name="format-detection" content="telephone=no,address=no,date=no,email=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
@@ -187,6 +187,17 @@ nav{background:var(--card);box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(10,3
 .lead.empty.withcar h2{margin-top:4px}.acts .main{padding-left:4px;padding-right:4px}
 .fx3d{position:absolute;inset:0}#fx .glass{background:rgba(4,22,25,.74);color:#fff;border-radius:26px;padding:22px 30px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 14px 50px rgba(0,0,0,.35);animation:popin .45s .25s cubic-bezier(.2,1.4,.4,1) both}#fx .glass p{color:#d5e6e6}#fx .glass h1{margin:6px 0 0;font-size:1.7rem}#fx .glass .tot{font-size:clamp(2.8rem,15vw,4.2rem);color:#ffd968}#fx .glass.done{align-self:start;margin-top:9vh;animation-delay:1.6s}
 @media(max-width:350px){#drive{margin:0 -16px 16px}}
+
+/* full-screen ride */
+#ride{position:fixed;inset:0;z-index:15;background:#06191c;color:#fff;overflow:hidden;touch-action:manipulation}:root.riding{overflow:hidden}#rstage{position:absolute;inset:0}#rstage canvas{display:block;width:100%;height:100%}#rstage>svg{position:absolute;inset:0;width:100%;height:100%}
+#rveil{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:var(--hero);color:var(--onhero);text-align:center;padding:24px;transition:opacity .5s}#rveil.gone{opacity:0;pointer-events:none}#rveil .mark{width:84px;height:84px;margin-bottom:10px}#rveil .mark svg{width:100%;height:100%}#rveil b{font-size:1.45rem}#rveil p{margin:0;font-size:1.1rem;color:var(--herom)}
+#ride button{margin:0;border:0;color:#fff}.rtop{position:absolute;z-index:2;left:14px;right:14px;top:calc(12px + env(safe-area-inset-top,0px));display:flex;gap:10px;max-width:560px;margin:auto}.rtop .rmin{flex:none;width:62px;min-height:62px;padding:0;border-radius:20px;background:rgba(6,25,28,.78)}#ride .rtop .rdone{flex:1;min-height:62px;border-radius:20px;background:#fff;color:#0b3036;font-size:1.22rem;font-weight:700;box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.rbot{position:absolute;z-index:2;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));max-width:560px;margin:auto;background:rgba(6,25,28,.82);border-radius:24px;padding:14px}.rinfo{display:flex;justify-content:space-between;align-items:baseline;gap:4px 14px;flex-wrap:wrap;padding:0 4px 12px}.rinfo b{font-size:1.12rem}.rinfo span{color:#cfe2e2;font-size:1rem}.rviews{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#ride .rviews button{min-height:52px;padding:6px 4px;border-radius:15px;background:rgba(255,255,255,.14);font-size:1.02rem;font-weight:600}#ride .rviews button.on{background:#fff;color:#0b3036}#ride #rplay{width:100%;min-height:52px;margin-bottom:12px;border-radius:15px;background:#fff;color:#0b3036}
+@media(max-height:480px){.rbot{display:flex;align-items:center;gap:14px;padding:8px 12px}.rinfo{flex:1;padding:0}.rviews{flex:1.4}#ride .rtop button{min-height:52px!important}}
+/* day picker */
+.when{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin:2px 2px 0}.when b{font-size:1.15rem}.when span{color:var(--mute)}.cal{margin:14px 0 4px}.calh{display:flex;align-items:center;justify-content:space-between}.calh b{font-size:1.1rem}.calh button{width:48px;min-height:48px;margin:0;padding:0;background:var(--inn);border-radius:14px}.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px 2px;margin-top:8px;text-align:center}.calg span{color:var(--mute);font-size:.82rem;padding:6px 0}.calg button{position:relative;margin:0;padding:0;min-height:46px;width:100%;border-radius:14px;background:none;border:0;font-size:1.08rem;font-weight:600;box-shadow:none}.calg .old{color:var(--mute);font-weight:400}.calg .now{box-shadow:inset 0 0 0 2px var(--go)}.calg .on{background:var(--go);color:var(--ongo)}.calg em{position:absolute;left:50%;bottom:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--pop)}.cal .sub{margin:8px 2px 0}
+.form .seg button{padding:6px 4px;font-size:.98rem;white-space:nowrap}#ride .rtop .rdone{padding:8px 10px;gap:8px}@media(max-width:350px){#ride .rtop .rdone{font-size:1.1rem}.form .seg button{font-size:.9rem}}
+.form .seg{flex-wrap:wrap}.form .seg button{flex:1 1 auto;width:auto;padding:6px 10px}
 </style>
 </head>
 <body>
@@ -196,6 +207,7 @@ nav{background:var(--card);box-shadow:0 -1px 0 var(--line),0 -8px 24px rgba(10,3
 <nav aria-label="Main"><div><button data-go="home"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></span>Home</button><button data-go="rides"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.500v-5l1.800-5.200A2 2 0 0 1 7.700 6h8.600a2 2 0 0 1 1.900 1.300L20 12.500v5zM4 12.500h16M5.500 17.500V20M18.500 17.500V20M7.500 15h1.500M15 15h1.500"/></svg></span>Rides</button><button class="add" data-a="new"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg></span>New ride</button><button data-go="people"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 3.5a4 4 0 0 1 0 7M18.500 14.500c2 1 3.500 3.500 3.500 6.500"/></svg></span>People</button><button data-go="money"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8V5.500A1.500 1.500 0 0 0 16.500 4H5.500a2.500 2.500 0 0 0 0 5H19a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 20H5.500A2.500 2.500 0 0 1 3 17.500v-11M16.500 14.500h.01"/></svg></span>Money</button></div></nav>
 <dialog id="dlg"></dialog>
 <dialog id="alarm" aria-labelledby="alarmT"></dialog>
+<div id="ride" role="region" aria-label="Ride" hidden></div>
 <div id="fx" hidden aria-hidden="true"></div>
 <dialog id="recap" aria-label="Recap"></dialog>
 <script>
@@ -222,7 +234,7 @@ const dayName=s=>{const d=s.slice(0,10);return d===today()?'Today, '+fDay(s):d==
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 
 /* ---------- storage ---------- */
-const blank=()=>({v:1,riders:[],rides:[],adv:[],practice:false,set:{mins:[30,15],tune:'Morning bells',town:'Toledo, OH',name:'',skin:'harbor',mode:'auto',size:'normal',anim:true,sfx:true,motion:false,goal:0,clock:false,welcomed:false,maps:/iPhone|iPad|iPod/.test(navigator.userAgent)?'apple':'google'},told:{}});
+const blank=()=>({v:1,riders:[],rides:[],adv:[],practice:false,set:{mins:[30,15],tune:'Morning bells',town:'Toledo, OH',name:'',skin:'harbor',mode:'auto',size:'normal',anim:true,sfx:true,motion:false,view:'driver',goal:0,clock:false,welcomed:false,maps:/iPhone|iPad|iPod/.test(navigator.userAgent)?'apple':'google'},told:{}});
 const fix=o=>{const b=blank();if(!o||!Array.isArray(o.riders)||!Array.isArray(o.rides))return null;
   const s={...b,...o,set:{...b.set,...o.set},told:{...o.told},adv:Array.isArray(o.adv)?o.adv:[]};
   if(!Array.isArray(s.set.mins))s.set.mins=[+s.set.mins||30];s.set.town=String(s.set.town??'');s.set.name=String(s.set.name||'').slice(0,30);s.set.goal=+s.set.goal||0;
@@ -273,7 +285,7 @@ const monthEnd=m=>{const[y,n]=m.split('-').map(Number);return `${m}-${pad(new Da
 const monthName=m=>new Date(m+'-15T12:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
 
 /* ---------- links and small pieces ---------- */
-const P={home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',car:'M4 17.500v-5l1.800-5.200A2 2 0 0 1 7.700 6h8.600a2 2 0 0 1 1.900 1.300L20 12.500v5zM4 12.500h16M5.500 17.500V20M18.500 17.500V20M7.500 15h1.500M15 15h1.500',people:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 3.5a4 4 0 0 1 0 7M18.500 14.500c2 1 3.500 3.500 3.500 6.500',money:'M18 8V5.500A1.500 1.500 0 0 0 16.500 4H5.500a2.500 2.500 0 0 0 0 5H19a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 20H5.500A2.500 2.500 0 0 1 3 17.500v-11M16.500 14.500h.01',wallet:'M3 6h18v12H3zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',play:'M8 5.500v13l10.500-6.500z',x:'M6 6l12 12M18 6L6 18',down:'M12 4v11M7 10.500l5 5 5-5M5 20h14',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',chart:'M5 20V11M12 20V4M19 20v-6',swap:'M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4',edit:'M4 20h4L19.500 8.500l-4-4L4 16zM13.500 6.500l4 4',pin:'M12 21c-5-5.500-7-8.500-7-11.500a7 7 0 0 1 14 0c0 3-2 6-7 11.500zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',brush:'M4 20c3 0 5-1 5-3.500a2.500 2.500 0 0 0-4.500-1.500M9 15L19 4.500a1.500 1.500 0 0 1 2 2L11 17',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',plus:'M12 4v16M4 12h16',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',call:'M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',text:'M4 4h16v12H9l-5 4z',nav:'M12 3l8 18-8-4-8 4z',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4',check:'M4 12l5 6L20 6'};
+const P={full:'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',home:'M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z',car:'M4 17.500v-5l1.800-5.200A2 2 0 0 1 7.700 6h8.600a2 2 0 0 1 1.900 1.300L20 12.500v5zM4 12.500h16M5.500 17.500V20M18.500 17.500V20M7.500 15h1.500M15 15h1.500',people:'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-7 7-7s7 3 7 7M16 3.5a4 4 0 0 1 0 7M18.500 14.500c2 1 3.500 3.500 3.500 6.500',money:'M18 8V5.500A1.500 1.500 0 0 0 16.500 4H5.500a2.500 2.500 0 0 0 0 5H19a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 19 20H5.500A2.500 2.500 0 0 1 3 17.500v-11M16.500 14.500h.01',wallet:'M3 6h18v12H3zM12 14.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',play:'M8 5.500v13l10.500-6.500z',x:'M6 6l12 12M18 6L6 18',down:'M12 4v11M7 10.500l5 5 5-5M5 20h14',doc:'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6',chart:'M5 20V11M12 20V4M19 20v-6',swap:'M8 20V5M4 9l4-4 4 4M16 4v15M12 15l4 4 4-4',edit:'M4 20h4L19.500 8.500l-4-4L4 16zM13.500 6.500l4 4',pin:'M12 21c-5-5.500-7-8.500-7-11.500a7 7 0 0 1 14 0c0 3-2 6-7 11.500zM12 12a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5',brush:'M4 20c3 0 5-1 5-3.500a2.500 2.500 0 0 0-4.500-1.500M9 15L19 4.500a1.500 1.500 0 0 1 2 2L11 17',lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',plus:'M12 4v16M4 12h16',gear:'M4 7h9M17 7h3M4 17h3M11 17h9M15 9.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5zM9 19.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',back:'M15 5l-7 7 7 7',next:'M9 5l7 7-7 7',call:'M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z',text:'M4 4h16v12H9l-5 4z',nav:'M12 3l8 18-8-4-8 4z',bell:'M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4',check:'M4 12l5 6L20 6'};
 const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
 const link=(href,t,c='')=>`<a class="btn ${c}" target="_blank" rel="noopener" href="${esc(href)}">${t}</a>`;
 const short=a=>a.split(',')[0].trim();
@@ -317,7 +329,7 @@ const lead=(r,acts,top='')=>{const live=r.state==='sched';return `<section class
   <div class="ltop">${live?`<span class="soon">${r.started?'On the way':until(r.at)}</span>`:`<span class="soon ${r.state==='cancel'?'off':''}">${r.state==='done'?'Finished':'Canceled'}</span>`}<span>${r.at.slice(0,10)===today()?'Today':fDay(r.at)}</span></div>
   <div class="clock">${clock(r.at)}</div><p class="big">${esc(names(r))}</p>${way(r)}${acts||''}</section>`};
 const acts=r=>{const one=r.shares.length===1,p=rider(r.shares[0].rider);return `<div class="acts">${one&&p.phone?`<a class="btn" href="${tel(p.phone)}">${ic('call')}Call</a>`:`<button data-a="${one?'editperson':'callwho'}" data-id="${esc(one?p.id:r.id)}">${ic('call')}${one?'Add phone':'Call'}</button>`}<button data-a="textwho" data-id="${esc(r.id)}">${ic('text')}Text</button>`};
-const startBtn=r=>r.started?`<button class="main" data-a="done" data-id="${esc(r.id)}">${ic('check')}Ride Done</button>`:`<button class="main" data-a="startride" data-id="${esc(r.id)}">${ic('car')}Start Ride</button>`;
+const startBtn=r=>r.started?`<button class="main" data-a="finish" data-id="${esc(r.id)}">${ic('check')}Ride Completed</button>`:`<button class="main" data-a="startride" data-id="${esc(r.id)}">${ic('car')}Start Ride</button>`;
 V.home=()=>{const on=sched().find(r=>r.started),up=sched().filter(r=>r.at>=cut()&&r!==on),n=on||up.shift(),h=new Date().getHours(),w=weekOf(today()),t=range(w,addDays(w,6)),pw=range(addDays(w,-7),addDays(today(),-7)),d=debtors(),owe=d.reduce((a,x)=>a+x.o,0),td=S.rides.filter(r=>r.state!=='cancel'&&r.at.slice(0,10)===today()),left=td.filter(r=>r.state==='sched').length,g=S.set.goal,tips=insights().slice(0,2),df=t.all-pw.all;
   return `<header class="top home"><div class="wrap"><span class="mark">${LOGO}</span><div><h1>${h<12?'Good morning':h<17?'Good afternoon':'Good evening'}${S.set.name?`, ${esc(S.set.name)}`:''}</h1><span class="sub">${fDay(today())}</span></div><button data-go="setup" aria-label="Setup">${ic('gear')}</button></div></header>
   <div class="wrap">
@@ -334,9 +346,9 @@ V.home=()=>{const on=sched().find(r=>r.started),up=sched().filter(r=>r.at>=cut()
   <p class="sub foot" id="status" role="status"></p></div>`};
 V.rides=()=>{const up=sched().filter(r=>r.at>=cut()),past=S.rides.filter(counts).sort((a,b)=>byAt(b,a));
   return head('Rides')+`<div class="wrap"><div class="seg"><button class="${seg==='up'?'on':''}" aria-pressed="${seg==='up'}" data-a="seg" data-k="up">Coming up</button><button class="${seg==='past'?'on':''}" aria-pressed="${seg==='past'}" data-a="seg" data-k="past">Past</button></div>${lateBox()}
-  ${seg==='up'?byDay(up)||`<div class="blank">${ic('car')}<b>No rides booked</b><p>New bookings show up here.</p><button class="main" data-a="new">New Ride</button></div>`:byDay(past.slice(0,pastN))||`<div class="blank">${ic('car')}<b>No past rides yet</b></div>`}${seg==='past'&&past.length>pastN?'<button data-a="more">Show More</button>':''}</div>`};
+  ${seg==='up'&&up.length?`<button class="main" data-a="ahead">${ic('plus')}Book a Ride for Any Day</button>`:''}${seg==='up'?byDay(up)||`<div class="blank">${ic('car')}<b>No rides booked</b><p>New bookings show up here.</p><button class="main" data-a="ahead">Book a Ride</button></div>`:byDay(past.slice(0,pastN))||`<div class="blank">${ic('car')}<b>No past rides yet</b></div>`}${seg==='past'&&past.length>pastN?'<button data-a="more">Show More</button>':''}</div>`};
 V.ride=id=>{const r=S.rides.find(x=>x.id===id);if(!r)return V.rides();const live=r.state==='sched',i=esc(r.id);
-  return head(live?'Booked ride':'Ride','rides',r.state==='cancel'?'':`<button data-go="edit-${i}" aria-label="Change ride">${ic('edit')}</button>`)+`<div class="wrap">${lead(r,live?acts(r)+startBtn(r)+'</div>'+(r.started?'':`<button class="ghost" data-a="done" data-id="${i}">Mark as Done</button>`):'')}
+  return head(live?'Booked ride':'Ride','rides',r.state==='cancel'?'':`<button data-go="edit-${i}" aria-label="Change ride">${ic('edit')}</button>`)+`<div class="wrap">${lead(r,live?acts(r)+startBtn(r)+'</div>'+(r.started?`<button class="ghost" data-a="unstart" data-id="${i}">Not Started Yet</button>`:`<button class="ghost" data-a="done" data-id="${i}">Mark as Done</button>`):'')}
   ${r.state==='cancel'?`<div class="card"><h2>Canceled by ${r.cancel.who==='driver'?'driver':'rider'}</h2><p class="mute" style="margin:0">${fDay(r.cancel.at)}${r.cancel.reason?'. '+esc(r.cancel.reason):''}</p></div>`:''}
   ${r.miles||r.note?`<div class="card list">${r.miles?`<div class="row"><span class="mute">Miles</span><b>${r.miles}</b></div>`:''}${r.note?`<div class="row"><span><small>Ride note</small>${esc(r.note)}</span></div>`:''}</div>`:''}
   ${sect('Payment')}<div class="card list">${payLines(r)}</div>
@@ -415,7 +427,8 @@ const FX={
   money:o=>Array.from({length:22},(_,i)=>`<span class="${i%3===2?'bill':'coin'}" style="--x:${(i*37+5)%96}%;--d:${(i%11)*.11}s;--t:${1.25+(i%5)*.16}s;--r:${i*47%70-35}deg">${i%3===2?bill:coin}</span>`).join('')+`<div class="msg"><div class="tot pop" id="fxn">+${usd(o.amt)}</div><h1>Money received</h1><p>${esc(o.sub)}</p></div>`,
   done:o=>`<div class="msg"><svg viewBox="0 0 320 170" width="100%" style="max-width:360px;overflow:visible" aria-hidden="true"><path d="M0 142h320" stroke="var(--herom)" stroke-width="4" stroke-linecap="round"/><path d="M236 142V44" stroke="var(--onhero)" stroke-width="5" stroke-linecap="round"/><g class="flag"><path d="M238 46h56v36h-56z" fill="#fff"/><path d="M238 46h14v12h-14zM266 46h14v12h-14zM252 58h14v12h-14zM280 58h14v12h-14zM238 70h14v12h-14zM266 70h14v12h-14z" fill="#1b1b1b"/></g>${Array.from({length:16},(_,i)=>{const a=i/16*6.283;return `<circle class="bit" cx="236" cy="60" r="${4+i%3}" fill="${['var(--pop)','var(--aqua)','var(--sun)'][i%3]}" style="--bx:${Math.round(Math.cos(a)*115)}px;--by:${Math.round(Math.sin(a)*90)}px"/>`}).join('')}<g class="arrive"><g transform="translate(118 78) scale(1.350)">${carSvg}</g></g></svg><h1 class="pop late">Ride completed</h1><p>${esc(o.sub)}</p></div>`,
   booked:o=>`<div class="msg"><svg viewBox="0 0 320 200" width="100%" style="max-width:350px;overflow:visible" aria-hidden="true"><path class="draw" pathLength="1" d="M62 150c10-70 70 10 100-36s70-20 96-32" fill="none" stroke="var(--aqua)" stroke-width="8" stroke-linecap="round"/><g class="drop"><path d="M62 152c-16-20-24-30-24-42a24 24 0 0 1 48 0c0 12-8 22-24 42z" fill="var(--pop)"/><circle cx="62" cy="110" r="9" fill="var(--hero)"/></g><g class="drop b"><path d="M258 84c-16-20-24-30-24-42a24 24 0 0 1 48 0c0 12-8 22-24 42z" fill="var(--sun)"/><path d="M250 42l6 7 11-13" fill="none" stroke="#1b1b1b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></g></svg><h1 class="pop late">Ride booked</h1><p>${esc(o.sub)}</p></div>`};
-const fxNext=()=>{const o=fxQ.shift(),e=$('#fx');clearTimeout(fxOn);if(!o){fxOn=0;e.classList.add('out');setTimeout(()=>{if(!fxOn){e.hidden=true;e.innerHTML='';driveOn()}},260);return}
+let fxAfter=null,celeb=false;
+const fxNext=()=>{const o=fxQ.shift(),e=$('#fx');clearTimeout(fxOn);if(!o){fxOn=0;e.classList.add('out');setTimeout(()=>{if(!fxOn){e.hidden=true;e.innerHTML='';const f=fxAfter;fxAfter=null;if(f)f();else{driveOn();rideOn()}}},260);return}
   e.className='';e.hidden=false;e.style.animation='none';e.offsetWidth;e.style.animation='';const real=!noMove()&&o.k!=='booked'&&window.Drive?.ok;
   if(real){e.innerHTML=`<div class="fx3d"></div><div class="msg glass ${o.k}">${o.k==='money'?`<div class="tot" id="fxn">+${usd(o.amt)}</div><h1>Money received</h1>`:'<h1>Ride completed</h1>'}<p>${esc(o.sub)}</p></div>`;if(!Drive.fx(e.firstChild,o.k))e.innerHTML=FX[o.k](o)}else e.innerHTML=FX[o.k](o);
   ding(o.k);try{if(S.set.sfx)navigator.vibrate?.(o.k==='money'?[40,60,40,60,80]:60)}catch{}
@@ -423,9 +436,9 @@ const fxNext=()=>{const o=fxQ.shift(),e=$('#fx');clearTimeout(fxOn);if(!o){fxOn=
   fxOn=setTimeout(fxNext,noMove()?1500:real?(o.k==='money'?3600:4200):2600)};
 /* the 3D driving scene: loaded once, kept between pages, with the simple drawing until it is ready */
 let driveP=null;const loadDrive=()=>driveP=driveP||new Promise(ok=>{const x=document.createElement('script');x.src='drive.js';x.onload=()=>ok(window.Drive?.ready());x.onerror=()=>ok(false);document.head.append(x)});
-const driveOn=()=>{const e=$('#drive');if(!e||fxOn)return;const go=()=>{if(!e.isConnected||fxOn||!window.Drive?.ok)return;const old=e.querySelector('svg');if(Drive.home(e,{still:noMove(),color:getComputedStyle(document.documentElement).getPropertyValue('--pop').trim()}))old?.remove()};window.Drive?.ok?go():loadDrive().then(go)};
-const driveBox=live=>`<div id="drive" class="${live?'live':''}">${scene()}${noMove()?`<button data-a="motion">${ic('play')}Play</button>`:''}</div>`;
-const cheer=l=>{if(!S.set.anim||!l.length)return;fxQ.push(...l);if(!fxOn)fxNext()};
+const driveOn=()=>{const e=$('#drive');if(!e||fxOn||riding)return;const go=()=>{if(!e.isConnected||fxOn||riding||!window.Drive?.ok)return;const old=e.querySelector('svg');if(Drive.home(e,{still:noMove(),color:getComputedStyle(document.documentElement).getPropertyValue('--pop').trim()}))old?.remove()};window.Drive?.ok?go():loadDrive().then(go)};
+const driveBox=live=>`<div id="drive" class="${live?'live':''}">${scene()}${live?`<button data-go="drive">${ic('full')}Full Screen</button>`:noMove()?`<button data-a="motion">${ic('play')}Play</button>`:''}</div>`;
+const cheer=l=>{if(celeb)l=l.filter(x=>x.k!=='done');celeb=false;if(!S.set.anim||!l.length)return;fxQ.push(...l);if(!fxOn)fxNext()};
 /* what changed between two moments: money in, rides finished, rides booked */
 const tally=()=>{const m={},st={};for(const r of S.rides){st[r.id]=r.state;for(const h of r.shares)if(h.method)m[h.rider+'|'+h.method]=(m[h.rider+'|'+h.method]||0)+h.amt-h.credit}for(const a of S.adv)m[a.rider+'|'+a.method]=(m[a.rider+'|'+a.method]||0)+a.amt;return{m,st,t:Object.values(m).reduce((a,b)=>a+b,0)}};
 const diff=(a,b)=>{const l=[];for(const r of S.rides)if(a.st[r.id]!==r.state){if(r.state==='done')l.push({k:'done',sub:`${names(r)}${r.miles?`, ${r.miles} miles`:''}`});else if(r.state==='sched'&&!a.st[r.id])l.push({k:'booked',sub:`${names(r)}, ${fShort(r.at)} at ${fTime(r.at)}`})}
@@ -475,6 +488,24 @@ const installCard=()=>native||framed||standalone()||!/^http/.test(location.proto
 /* ---------- first time ---------- */
 const PRIV='No account, no sign-in and no tracking. Everything you write stays on this phone.';
 V.welcome=()=>`<div class="scene">${scene()}<div class="wrap"><h1 style="font-size:2.6rem;display:flex;align-items:center;gap:12px"><span style="width:58px;flex:none;display:block">${LOGO}</span>Faretale</h1><p class="sub" style="font-size:1.05rem;margin-top:8px">Every ride, every rider, every dollar.</p></div></div><div class="wrap"><div class="card welcome"><label for="uname" style="margin-top:0">What should we call you?</label><input id="uname" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.set.name)}"><p class="sub" style="margin:10px 0 0">${PRIV}</p><h2>Pick a look</h2>${skinPick()}<button class="main" data-a="start" style="margin-top:20px;min-height:62px">Start</button></div>${installCard()}</div>`;
+
+/* ---------- the full-screen ride ---------- */
+const VIEWS=[['driver','Driver'],['chase','Behind'],['drone','Drone']];
+let riding='',lock=null;
+const awake=async on=>{try{native?.awake?.(on)}catch{}try{if(on){if(!lock&&navigator.wakeLock&&!document.hidden){const l=await navigator.wakeLock.request('screen');if(!riding)return l.release();lock=l;l.addEventListener('release',()=>{if(lock===l)lock=null})}}else{lock?.release();lock=null}}catch{}};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&riding)awake(true)});
+const rideOff=()=>{if(!riding)return;riding='';const e=$('#ride');e.hidden=true;e.innerHTML='';document.documentElement.classList.remove('riding');awake(false)};
+const rideShow=r=>{if(!r)return rideOff();if(riding===r.id)return;riding=r.id;const e=$('#ride'),v=S.set.view||'driver';document.documentElement.classList.add('riding');e.hidden=false;
+  e.innerHTML=`<div id="rstage"></div><div id="rveil"><span class="mark">${LOGO}</span><b>Getting your ride ready</b><p>Please watch the real road, not the phone.</p></div>
+  <div class="rtop"><button class="rmin" data-a="rideout" aria-label="Back to the app">${ic('back')}</button><button class="rdone" data-a="finish" data-id="${esc(r.id)}">${ic('check')}Ride Completed</button></div>
+  <div class="rbot"><div class="rinfo"><b>${esc(names(r))}</b><span>To ${esc(short(r.to)||'drop-off')}</span></div><div class="rviews" role="group" aria-label="Camera">${VIEWS.map(([k,t])=>`<button data-a="rview" data-k="${k}" aria-pressed="${k===v}" class="${k===v?'on':''}">${t}</button>`).join('')}</div></div>`;
+  awake(true);rideOn()};
+/* put the 3D on the ride page; used again after a finish picture or when Play is pressed */
+const rideOn=async()=>{const id=riding,e=$('#rstage');if(!id||!e||fxOn)return;const t0=Date.now(),ok=await loadDrive();if(riding!==id||!e.isConnected||fxOn)return;
+  const done=ok&&window.Drive?.ok&&await Drive.ride(e,{view:S.set.view||'driver',still:noMove(),color:getComputedStyle(document.documentElement).getPropertyValue('--pop').trim()});if(riding!==id||!e.isConnected)return;
+  if(!done){e.innerHTML=scene();$('.rviews')?.remove()}
+  if(noMove()&&!$('#rplay'))$('.rbot').insertAdjacentHTML('afterbegin',`<button id="rplay" data-a="motion">${ic('play')}Play the Animation</button>`);
+  setTimeout(()=>{if(riding===id)$('#rveil')?.classList.add('gone')},Math.max(0,1600-(Date.now()-t0)))};
 /* ---------- miles: typed once, then remembered for the same trip. Nothing is sent anywhere. ---------- */
 const norm=a=>a.trim().toLowerCase().replace(/[.\s]+/g,' ').replace(/\s*,\s*/g,',');
 const rkey=(a,b)=>norm(a)+'|'+norm(b);
@@ -582,7 +613,7 @@ let F=null;
 const newF=o=>({id:'',riders:[{name:'',phone:''}],date:today(),time:'',from:'',to:'',miles:'',mins:0,milesUser:false,fare:'',split:'even',custom:[],payer:0,how:[],note:'',...o});
 const draft=()=>{if(F&&!F.id)try{localStorage.setItem(DKEY,JSON.stringify(F))}catch{}};
 const oldDraft=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(DKEY))}catch{}return newF(d&&Array.isArray(d.riders)?d:{})};
-const clearDraft=()=>{calcMsg='';F=null;try{localStorage.removeItem(DKEY)}catch{}};
+const clearDraft=()=>{calcMsg='';F=null;calOpen=null;calM='';try{localStorage.removeItem(DKEY)}catch{}};
 const fromRide=(r,again)=>newF({id:again?'':r.id,riders:r.shares.map(h=>({name:rider(h.rider).name,phone:''})),date:again?today():r.at.slice(0,10),time:again?'':r.at.slice(11,16),from:r.from,to:r.to,miles:r.miles||'',mins:r.mins||0,milesUser:!!r.miles&&!again,...(again&&r.state==='cancel'?{}:{fare:total(r)?(total(r)/100).toFixed(2):'',split:r.split||'even',custom:r.shares.map(h=>(h.amt/100).toFixed(2)),payer:r.payer||0}),how:again?[]:r.shares.map(howIs),note:again?'':r.note||''});
 const amounts=()=>{const n=F.riders.length,t=cents(F.fare);if(n===1)return[t];if(F.split==='custom')return F.riders.map((_,i)=>cents(F.custom[i]));if(F.split==='one')return F.riders.map((_,i)=>i===F.payer?t:0);return splitEven(t,n)};
 const freeFor=name=>{const r=findName(name);if(!r)return 0;const old=F.id&&S.rides.find(x=>x.id===F.id),h=old&&shareOf(old,r.id);return Math.max(0,avail(r.id)+(h?h.credit:0))};
@@ -602,12 +633,20 @@ const payPart=()=>{const am=amounts(),n=F.riders.length,nm=i=>esc(F.riders[i].na
   return h};
 const pastNote=()=>F.date&&F.time&&`${F.date}T${F.time}`<now()&&(!F.id||S.rides.find(r=>r.id===F.id)?.state!=='sched')?'<p style="margin:12px 0 0"><b>This time has already passed. It will be saved as a finished ride.</b></p>':'';
 const milesPart=()=>`<label for="miles">Miles</label><input id="miles" inputmode="decimal" data-f="miles" value="${esc(F.miles)}" placeholder="How many miles?"><p class="sub" id="mm" role="status" style="margin:8px 0 0">${esc(calcMsg)}</p>${F.milesUser&&known(F.from,F.to)?'<button data-a="automiles">Use Miles From Last Time</button>':''}`;
+/* a month to pick from, for rides booked weeks or months ahead */
+let calOpen=null,calM='';
+const fLong=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',...(d.slice(0,4)===today().slice(0,4)?{}:{year:'numeric'})});
+const inDays=d=>{const n=Math.round((new Date(d+'T12:00')-new Date(today()+'T12:00'))/864e5);return n===0?'Today':n===1?'Tomorrow':n>1?`${n} days from now`:`${plural(-n,'day')} ago`};
+const calGrid=()=>{const m=calM||F.date.slice(0,7),a=new Date(m+'-01T12:00'),pad=a.getDay(),n=new Date(a.getFullYear(),a.getMonth()+1,0).getDate(),has={};for(const r of S.rides)if(r.state==='sched'&&r.at.startsWith(m)&&r.id!==F.id){const d=+r.at.slice(8,10);has[d]=(has[d]||0)+1}
+  return `<div class="cal"><div class="calh"><button data-a="calm" data-n="-1" aria-label="Month before">${ic('back')}</button><b aria-live="polite">${a.toLocaleDateString('en-US',{month:'long',year:'numeric'})}</b><button data-a="calm" data-n="1" aria-label="Next month">${ic('next')}</button></div><div class="calg">${['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(d=>`<span>${d}</span>`).join('')}${'<i></i>'.repeat(pad)}${Array.from({length:n},(_,i)=>{const d=`${m}-${String(i+1).padStart(2,'0')}`,h=has[i+1];return `<button data-a="pickday" data-d="${d}" class="${d===F.date?'on':''}${d===today()?' now':''}${d<today()?' old':''}" aria-pressed="${d===F.date}" aria-label="${fLong(d)}${h?`, ${plural(h,'ride')} booked`:''}">${i+1}${h?'<em></em>':''}</button>`}).join('')}</div><p class="sub">A dot means you already have a ride that day.</p></div>`};
 V.form=()=>{const n=F.riders.length,seg=(a,k,l)=>`<div class="seg">${l.map(([v,t])=>`<button class="${k===v?'on':''}" aria-pressed="${k===v}" data-a="${a}" data-k="${v}" data-n="${v}">${t}</button>`).join('')}</div>`;return head(F.id?'Change ride':'New ride','x')+`<div class="wrap form">
   ${sect('Rider')}<div class="card">${F.riders.map((r,i)=>`<div class="who"><label for="nm${i}">${n>1?`Rider ${i+1}`:'Name'}</label>${n>1?`<button data-a="rmrider" data-i="${i}" aria-label="Take off rider ${i+1}">${ic('x')}</button>`:''}</div><input id="nm${i}" data-f="name" data-i="${i}" value="${esc(r.name)}" autocomplete="off" autocapitalize="words"><div id="sg${i}">${suggest(i)}</div>`).join('')}
   ${n<6?`<button data-a="addrider" class="plain">${ic('plus')}Add Another Rider</button>`:'<p class="sub" style="margin-top:12px">6 riders is the most for one ride.</p>'}</div>
   ${sect('Trip')}<div class="card"><label for="from" style="margin-top:0">Pickup</label><textarea id="from" rows="1" data-f="from" autocomplete="off">${esc(F.from)}</textarea><div id="af" class="chips">${addrBtns('from')}</div>
   <div class="who"><label for="to">Drop-off</label><button data-a="swap" aria-label="Switch pickup and drop-off">${ic('swap')}</button></div><textarea id="to" rows="1" data-f="to" autocomplete="off">${esc(F.to)}</textarea><div id="at" class="chips">${addrBtns('to')}</div><div id="mi">${milesPart()}</div></div>
-  ${sect('Time')}<div class="card">${seg('day',F.date===today()?0:F.date===addDays(today(),1)?1:-1,[[0,'Today'],[1,'Tomorrow']])}<div class="two"><div><label for="date">Date</label><input id="date" type="date" data-f="date" value="${esc(F.date)}"></div><div><label for="time">Pickup time</label><input id="time" type="time" data-f="time" value="${esc(F.time)}"></div></div><div id="pn">${pastNote()}</div></div>
+  ${sect('When')}<div class="card">${seg('day',calOpen?'x':F.date===today()?0:F.date===addDays(today(),1)?1:'x',[[0,'Today'],[1,'Tomorrow'],['x','Pick a Day']])}
+  <p class="when" id="date"><b>${fLong(F.date)}</b><span>${inDays(F.date)}</span></p>${calOpen||(F.date!==today()&&F.date!==addDays(today(),1)&&calOpen!==false)?calGrid():''}
+  <label for="time">Pickup time</label><input id="time" type="time" data-f="time" value="${esc(F.time)}"><div id="pn">${pastNote()}</div></div>
   ${sect('Fare')}<div class="card">${n>1?`<div class="lab" style="margin-top:0">Share the cost</div>${seg('split',F.split,[['even','Evenly'],['custom','Each pays'],['one','One pays']])}`:''}
   ${n>1&&F.split==='custom'?F.riders.map((r,i)=>`<label for="cu${i}">${esc(r.name.trim()||`Rider ${i+1}`)} pays ($)</label><input id="cu${i}" inputmode="decimal" data-f="custom" data-i="${i}" value="${esc(F.custom[i]||'')}">`).join(''):`<label for="fare" ${n>1?'':'style="margin-top:0"'}>${n>1?'Fare for the whole ride ($)':'Amount ($)'}</label><input id="fare" class="money" inputmode="decimal" data-f="fare" value="${esc(F.fare)}" placeholder="0.00">`}
   ${n>1&&F.split==='one'?`<label for="payer">Who pays?</label><select id="payer" data-f="payer">${F.riders.map((r,i)=>`<option value="${i}" ${i===F.payer?'selected':''}>${esc(r.name.trim()||`Rider ${i+1}`)}</option>`).join('')}</select>`:''}<div id="pp">${payPart()}</div></div>
@@ -687,6 +726,7 @@ const practice=()=>{const s=blank();s.practice=true;s.set=S.set;const p=(id,name
   ride(1,'07:30',H,L,4.2,[['p1',1200,'tab']],{state:'sched'});ride(2,'10:00',B,T,3.1,[['p2',1000,'advance']],{state:'sched'});return s};
 
 let depth=0;
+dlg.addEventListener('close',()=>{celeb=false});
 $('#fx').addEventListener('click',fxNext);
 /* ---------- what each button does ---------- */
 const byId=e=>S.rides.find(r=>r.id===e.dataset.id);
@@ -702,7 +742,17 @@ const A={
   step(e){const W=per==='week',l=W?weeks():months(),c=W?(wk||l[0]):(mo||l[0]),v=l[Math.min(l.length-1,Math.max(0,l.indexOf(c)+ +e.dataset.n))];if(W)wk=v;else mo=v;render()},
   automiles(){F.milesUser=false;F.miles='';F.mins=0;draft();render();calc(0)},
   play(){unlock();chime()},
-  startride(e){const id=e.dataset.id;for(const r of S.rides)if(r.state==='sched')delete r.started;S.rides.find(r=>r.id===id).started=now();save();go('home');if(location.hash==='#home')render();scrollTo(0,0);toast('Drive safe!',false)},motion(){S.set.motion=true;S.set.anim=true;save();look();render()},
+  startride(e){const id=e.dataset.id;for(const r of S.rides)if(r.state==='sched')delete r.started;S.rides.find(r=>r.id===id).started=now();save();unlock();go('drive')},
+  unstart(e){delete S.rides.find(r=>r.id===e.dataset.id).started;save();render();toast('Ride is back in your bookings.',false)},
+  rideout(){if(depth>0)history.back();else go('home',true)},
+  rview(e){const k=e.dataset.k;S.set.view=k;save();for(const b of e.parentNode.children){b.className=b===e?'on':'';b.setAttribute('aria-pressed',b===e)}window.Drive?.view?.(k)},
+  /* first the finish picture, then who paid */
+  finish(e){const id=e.dataset.id,r=S.rides.find(x=>x.id===id);if(!r||r.state!=='sched'||fxOn)return;const ask=()=>{if(location.hash==='#drive')go('home',true);const b={dataset:{id}};A.done(b);celeb=true};rideOff();if(noMove())return ask();fxAfter=ask;fxQ.push({k:'done',sub:`${names(r)}${r.miles?`, ${r.miles} miles`:''}`});fxNext()},
+  ahead(){if(!F||F.id)F=oldDraft();calOpen=true;go('new')},
+  day(e){if(e.dataset.n==='x')calOpen=true;else{calOpen=false;F.date=addDays(today(),+e.dataset.n);calM=''}draft();render()},
+  calm(e){const d=new Date((calM||F.date.slice(0,7))+'-15T12:00');d.setMonth(d.getMonth()+ +e.dataset.n);calM=dstr(d).slice(0,7);calOpen=true;render()},
+  pickday(e){F.date=e.dataset.d;calOpen=true;calM=F.date.slice(0,7);draft();render()},
+motion(){S.set.motion=true;S.set.anim=true;save();look();$('#rplay')?.remove();render();rideOn()},
   backlater(){S.set.backLater=addDays(today(),3);save();render()},
   async pdf(){const p=makePdf();if(await give(p.name,p.blob,'application/pdf'))toast('PDF saved.',false)},
   recap(e){unlock();recapOpen(e.dataset.k,e.dataset.y)},rclose(){rbox().close()},rplay(){recapGo(0)},async rsave(){const b=await recapPic(rc.x);if(await give(`faretale-${rc?.x.word||'recap'}.png`,b,'image/png'))toast('Picture saved.',false)},
@@ -734,7 +784,7 @@ const A={
   pickaddr(e){F[e.dataset.f]=e.dataset.v;F.miles=F.milesUser?F.miles:'';draft();render();calc(0)},
   addrider(){F.riders.push({name:'',phone:''});draft();render();$('#nm'+(F.riders.length-1))?.focus()},
   rmrider(e){const i=+e.dataset.i;F.riders.splice(i,1);F.how.splice(i,1);F.custom.splice(i,1);F.payer=F.payer===i?0:F.payer>i?F.payer-1:F.payer;draft();render()},
-  day(e){F.date=addDays(today(),+e.dataset.n);draft();render()},
+  
   swap(){[F.from,F.to]=[F.to,F.from];draft();render();calc(0)},
   split(e){if(e.dataset.k==='custom'&&F.split!=='custom')F.custom=amounts().map(a=>a?(a/100).toFixed(2):'');if(F.split==='custom'&&e.dataset.k!=='custom'){const t=amounts().reduce((a,b)=>a+b,0);if(t)F.fare=(t/100).toFixed(2)}F.split=e.dataset.k;draft();render()},
   how(e){F.how[+e.dataset.i]=e.dataset.k;draft();render()},
@@ -792,13 +842,14 @@ const render=()=>{let h=location.hash.slice(1)||'home';const m=RE.exec(h),act=do
   const hello=!S.set.welcomed&&!S.rides.length&&!S.riders.length;if(hello)html=V.welcome();
   else if(h==='people'||m?.[1]==='person'){tab='people';html=m?V.person(m[2]):V.people()}
   else if(h==='money'){tab='money';html=V.money()}
+  else if(h==='drive'&&sched().some(r=>r.started)){tab='home';html=''}
   else if(h==='setup')html=V.setup();else if(h.startsWith('set-')&&V.set[h.slice(4)])html=V.set[h.slice(4)]();else if(h==='install')html=V.install();else if(h==='recaps'){tab='money';html=V.recaps()}else if(h==='insights')html=V.insights();else if(h==='summary'){tab='money';html=V.summary()}
   else if(h==='new'){if(!F||F.id)F=oldDraft();html=V.form()}
   else if(m?.[1]==='edit'){const r=S.rides.find(x=>x.id===m[2]);if(r&&r.state!=='cancel'){if(F?.id!==r.id){F=fromRide(r);calcMsg=''}html=V.form()}else html=V.rides()}
   else if(h==='rides'||m){tab='rides';html=m?V.ride(m[2]):V.rides()}
   else{tab='home';html=V.home()}
   const form=hello||h==='new'||m?.[1]==='edit';if(!form&&F?.id)F=null;
-  $('nav').hidden=form;view.innerHTML=html;status();driveOn();for(const b of document.querySelectorAll('nav [data-go]')){const on=b.dataset.go===tab;b.className=on?'on':'';on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
+  $('nav').hidden=form;view.innerHTML=html;status();rideShow(h==='drive'&&!hello?sched().find(r=>r.started):null);driveOn();for(const b of document.querySelectorAll('nav [data-go]')){const on=b.dataset.go===tab;b.className=on?'on':'';on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
   if(act&&view.querySelector('#'+CSS.escape(act)))$('#'+CSS.escape(act)).focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-go]');if(!b)return;if(b.dataset.go){$('#toast').hidden=true;go(b.dataset.go);if(dlg.open)dlg.close()}else A[b.dataset.a]?.(b)});
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(t.id==='q'){q=t.value;$('#plist').innerHTML=peopleList();return}if(!f||!F)return;const i=+t.dataset.i;

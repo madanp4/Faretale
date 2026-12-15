@@ -1,4 +1,4 @@
-const C='ride-notebook-11',FILES=['./','index.html','drive.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png'];
+const C='ride-notebook-12',FILES=['./','index.html','drive.js','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','icon-mask.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('ride-notebook-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 // Saved copy first, so it opens with no internet. Change C above when the app changes.
