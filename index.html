@@ -6,7 +6,7 @@
 <meta name="claude:search" content="Faretale is a ride notebook for a driver who takes phone bookings. Book rides for one to six people, see the next pickup with call, text and directions buttons, keep each rider's account with dated unpaid rides and advance money, and see weekly and monthly totals. Opens on a small road scene, with six color themes, light or dark, and large type. Also shows insights, weekly and monthly recap stories, and a summary to download as a PDF. Ride log, driver ledger, mileage and fare tracker.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#073f44">
-<link rel="stylesheet" href="leaflet.css">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
@@ -85,8 +85,6 @@ select{background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.
 .mix{display:flex;height:14px;gap:3px;border-radius:8px;overflow:hidden;margin:16px 0 4px;background:var(--line)}.mix i{display:block}.dot{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:9px}
 .seg{display:flex;background:var(--soft);border-radius:17px;padding:5px;margin:16px 0}.seg button{margin:0;min-height:48px;background:none;border-radius:13px}.seg button.on{background:var(--card);color:var(--ink);box-shadow:var(--shadow),inset 0 0 0 1px var(--line)}
 .step{display:flex;gap:8px;align-items:center}.step select{flex:1}
-#map{height:300px;border-radius:20px;overflow:hidden;background:var(--soft);z-index:0;margin:0 0 14px}.nomap{height:auto!important;padding:18px}
-.pin{width:30px!important;height:30px!important;border-radius:50%;background:#073f44;color:#fff;font:700 15px/26px Figtree,sans-serif;text-align:center;border:2px solid #fff;box-shadow:0 2px 6px #0006}.pin.b{background:#ff5f3f;color:var(--onpop)}
 details{border-top:1px solid var(--line);margin-top:14px}summary{min-height:54px;padding:15px 0 8px;font-weight:650;cursor:pointer}
 pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
 nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding:7px 8px calc(7px + env(safe-area-inset-bottom,0px));z-index:5}
@@ -134,7 +132,6 @@ nav .add,[data-skin=notebook] nav .add{width:auto;height:auto;margin:0;backgroun
 .card.list{padding:2px 16px}.card.list .item{padding:14px 0}.ico{flex:none;width:42px;height:42px;border-radius:var(--brad);display:grid;place-items:center;background:var(--soft)}.item>svg.i{color:var(--mute)}
 .me{justify-content:flex-start;text-align:left;gap:14px;padding:16px;margin:0;background:var(--hero);color:var(--onhero)}.me>span:nth-child(2){flex:1}.me b{font-size:1.2rem}.me .sub{color:var(--herom)}
 .sw{width:64px!important;min-height:38px;height:38px;flex:none;margin:0;padding:4px;border-radius:99px;background:var(--mute)!important;justify-content:flex-start}.sw i{width:30px;height:30px;border-radius:50%;background:#fff;transition:transform .18s}.sw.on{background:var(--go)!important}.sw.on i{transform:translateX(26px)}[data-mode=dark] .sw.on i{background:var(--bg)}
-.odo .tot small{font-size:.4em;letter-spacing:0}
 /* recap */
 .rcard{justify-content:flex-start;text-align:left;gap:16px;padding:16px;margin:0 0 12px;background:var(--hero);color:var(--onhero);border-radius:var(--rad)}.rcard .play{flex:none;width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:var(--pop);color:var(--onpop)}.rcard .play svg{fill:currentColor}.rcard small{display:block;font-weight:500;color:var(--herom);margin-top:3px;font-size:.92rem}
 #recap{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:var(--rbg);color:var(--rink);overflow:hidden;transition:background .35s;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -153,7 +150,6 @@ nav .add,[data-skin=notebook] nav .add{width:auto;height:auto;margin:0;backgroun
 .fin{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}.fin div{background:var(--hero2);color:var(--onh2);border-radius:16px;padding:13px;text-align:left}.fin span{display:block;font-size:.9rem;opacity:.85}.fin b{font-size:1.25rem;line-height:1.15;display:block;margin-top:3px;overflow-wrap:anywhere}.finb button{background:var(--hero2);color:var(--onh2)}.finb button:first-child{background:var(--pop);color:var(--onpop)}
 @media(max-height:700px){.podium{height:230px}.podium i{height:calc(var(--h)*.6)}.rslide{padding-top:70px}.huge{font-size:6rem}.grow{height:160px}.grow i{height:calc(var(--h)*.7)}.badge{width:200px}.badge b{font-size:1.6rem}.rslide h1{font-size:1.9rem}}
 
-[data-a=trip]{margin-bottom:14px}.next [data-a=trip]{margin-bottom:0}
 </style>
 </head>
 <body>
@@ -165,7 +161,6 @@ nav .add,[data-skin=notebook] nav .add{width:auto;height:auto;margin:0;backgroun
 <dialog id="alarm" aria-labelledby="alarmT"></dialog>
 <div id="fx" hidden aria-hidden="true"></div>
 <dialog id="recap" aria-label="Recap"></dialog>
-<script src="leaflet.js"></script>
 <script>
 {
 
@@ -190,7 +185,7 @@ const dayName=s=>{const d=s.slice(0,10);return d===today()?'Today, '+fDay(s):d==
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 
 /* ---------- storage ---------- */
-const blank=()=>({v:1,riders:[],rides:[],adv:[],practice:false,set:{mins:[30,15],tune:'Morning bells',town:'Toledo, OH',name:'',skin:'harbor',mode:'auto',size:'normal',anim:true,sfx:true,net:true,goal:0,clock:false,nomap:false,welcomed:false,maps:/iPhone|iPad|iPod/.test(navigator.userAgent)?'apple':'google'},told:{}});
+const blank=()=>({v:1,riders:[],rides:[],adv:[],practice:false,set:{mins:[30,15],tune:'Morning bells',town:'Toledo, OH',name:'',skin:'harbor',mode:'auto',size:'normal',anim:true,sfx:true,goal:0,clock:false,welcomed:false,maps:/iPhone|iPad|iPod/.test(navigator.userAgent)?'apple':'google'},told:{}});
 const fix=o=>{const b=blank();if(!o||!Array.isArray(o.riders)||!Array.isArray(o.rides))return null;
   const s={...b,...o,set:{...b.set,...o.set},told:{...o.told},adv:Array.isArray(o.adv)?o.adv:[]};
   if(!Array.isArray(s.set.mins))s.set.mins=[+s.set.mins||30];s.set.town=String(s.set.town??'');s.set.name=String(s.set.name||'').slice(0,30);s.set.goal=+s.set.goal||0;
@@ -203,9 +198,9 @@ const load=()=>{let raw=null;try{raw=localStorage.getItem(KEY)}catch{saveOK=fals
   try{const b=window.RideApp?.load();if(b&&(!raw||(JSON.parse(b).saved||0)>(JSON.parse(raw).saved||0)))raw=b}catch{}
   if(!raw)return;let o=null;try{o=fix(JSON.parse(raw))}catch{}
   if(o)S=o;else{try{localStorage.setItem(KEY+'-damaged-'+Date.now(),raw)}catch{}}};
-const save=()=>{S.saved=Date.now();const t=JSON.stringify(S);try{localStorage.setItem(KEY,t);saveOK=true}catch{saveOK=false}if(native)saveOK=native.store(t)||saveOK;status();plan()};
+const save=()=>{S.saved=Date.now();const t=JSON.stringify(S);try{localStorage.setItem(KEY,t);saveOK=true}catch{saveOK=false}if(native)saveOK=native.store(t)||saveOK;keepSafe(t);status();plan()};
 const status=()=>{const e=$('#status'),w=$('#warn');w.hidden=saveOK;if(e)e.textContent=native||swReady||location.protocol==='file:'?'Saved on phone. Works offline.':framed?'Saved on this phone. This page is the preview copy.':'Saved on phone.'};
-const change=(msg,fn,calmly)=>{const was=tally();undoStack.push(clone(S));if(undoStack.length>20)undoStack.shift();fn();save();render();toast(msg);if(!calmly)cheer(diff(was,tally()));fillMiles()};
+const change=(msg,fn,calmly)=>{const was=tally();undoStack.push(clone(S));if(undoStack.length>20)undoStack.shift();fn();save();render();toast(msg);if(!calmly)cheer(diff(was,tally()))};
 const toast=(msg,undo=true)=>{const t=$('#toast');t.hidden=false;t.firstChild.textContent=msg;t.lastChild.hidden=!undo;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,20000)};
 
 /* ---------- people and money ---------- */
@@ -257,7 +252,7 @@ const ago=s=>{const n=Math.round((new Date(today()+'T12:00')-new Date(s.slice(0,
 const until=s=>{const m=Math.round((new Date(s)-Date.now())/6e4);return m<0?`Pickup was ${-m} min ago`:m===0?'Pickup is now':m<60?`In ${m} min`:m<1440?`In ${Math.floor(m/60)} hr${m%60?` ${m%60} min`:''}`:s.slice(0,10)===addDays(today(),1)?'Tomorrow':`In ${Math.round((new Date(s.slice(0,10)+'T12:00')-new Date(today()+'T12:00'))/864e5)} days`};
 const clock=s=>{const[a,b]=fTime(s).split(/\s/);return `${a}<small>${b||''}</small>`};
 const way=r=>`<div class="way"><i></i><span><small>Pickup</small>${esc(r.from)}</span><i></i><span><small>Drop-off</small>${esc(r.to)}</span></div>`;
-const trip=r=>[r.miles?`${r.milesApprox?'about ':''}${r.miles} miles`:'',r.mins?`about ${r.mins} min drive`:''].filter(Boolean).join(', ');
+const trip=r=>[r.miles?`${r.miles} miles`:'',r.mins?`about ${r.mins} min drive`:''].filter(Boolean).join(', ');
 const head=(t,back,extra='')=>`<div class="wrap page"><div class="bar">${back?`<button data-a="back" data-to="${back}" aria-label="Go back">${ic('back')}</button>`:''}<div><h1>${t}</h1></div>${extra}</div></div>`;
 
 /* ---------- payment wording and rows ---------- */
@@ -290,14 +285,13 @@ V.home=()=>{const up=sched().filter(r=>r.at>=cut()),n=up[0],h=new Date().getHour
   <div class="wrap">
   <div class="card lift next">${n?`<span class="soon">${until(n.at)}</span><div class="clock">${clock(n.at)}</div><p class="big">${esc(names(n))}</p><p class="mute">${dayName(n.at)}${trip(n)?` · ${trip(n)}`:''}</p>${way(n)}
    ${n.shares.map(x=>rider(x.rider)).filter(x=>x.notes).map(x=>`<p><b>${esc(x.name)}:</b> ${esc(x.notes)}</p>`).join('')}
-   ${toPick(n)}${toDrop(n)}${tripCard(n)}
+   ${toPick(n)}${toDrop(n)}
    <div class="acts">${p.phone&&n.shares.length===1?`<a class="btn" href="${tel(p.phone)}">${ic('call')}Call</a>`:`<button data-a="${n.shares.length>1?'callwho':'editperson'}" data-id="${esc(n.shares.length>1?n.id:p.id)}">${ic('call')}${n.shares.length>1?'Call':'Add phone'}</button>`}<button data-a="textwho" data-id="${esc(n.id)}">${ic('text')}Text</button><button data-go="ride-${esc(n.id)}">${ic('car')}Details</button></div>`
   :`<p class="big">No rides booked</p><p class="mute">When someone calls, write the ride down here.</p><button class="main" data-a="new">${ic('plus')}New Ride</button>`}</div>
   ${S.practice?`<div class="card"><p><b>These are practice riders, not real people.</b></p><button data-a="erase">Erase Practice, Start Fresh</button></div>`:''}
   ${!S.set.name?`<div class="card"><label for="uname" style="margin-top:0">What should we call you?</label><input id="uname" maxlength="30" autocapitalize="words"><button class="main" data-a="start">Save My Name</button></div>`:''}
   ${!S.rides.length&&!S.riders.length?`${installCard()}<div class="card"><h2>Want to look around first?</h2><p class="mute">Fill the app with made-up riders. You can erase them after.</p><button data-a="practice">Try With Practice Rides</button></div>`:''}
-  ${S.rides.length&&!G&&!framed&&canNet()&&!S.set.nomap?`<div class="card"><h2>Make maps work with no internet</h2><p class="mute">Save the streets around ${esc(S.set.town)} on this phone, one time.</p><button class="main" data-go="set-map">Get the Map</button><button data-a="nomap">Not Now</button></div>`:''}
-  ${noticeCard()}${lateBox()}${recapCard()}
+  ${noticeCard()}${lateBox()}${recapCard()}${backupCard()}
   ${soon.length?`<div class="card"><h2>Ring my phone</h2><p class="mute">${plural(soon.length,'ride')} in the next 2 days ${soon.length===1?'is':'are'} not in your phone calendar yet.</p><button class="main" data-a="icsall">${ic('bell')}Add ${soon.length===1?'It':'Them'} to Phone Calendar</button></div>`:''}
   <div class="card"><p class="mute" style="margin:0">Collected this week</p><div class="tot">${usd(t.all)}</div>${g?`<div class="goal"><i style="width:${Math.min(100,t.all/g*100)}%"></i></div><p class="sub">${t.all>=g?'Weekly goal reached':`${Math.floor(t.all/g*100)}% of your ${usd(g)} goal`}</p>`:''}${weekBars(w)}<div class="tiles"><div><b>${t.rides}</b><span>${t.rides===1?'ride':'rides'}</span></div><div><b>${t.miles}</b><span>miles</span></div><div><b class="${owe?'hot':''}">${usd(owe).replace(/\.00$/,'')}</b><span>unpaid in all</span></div></div><div class="two"><button data-go="summary">Summary</button><button data-go="recaps">Recaps</button></div></div>
   ${tips.length?`<h2>How you are doing</h2><div class="card" style="padding-top:6px">${tips.map(tip).join('')}<button data-go="insights">See All Insights</button></div>`:''}
@@ -311,8 +305,8 @@ V.ride=id=>{const r=S.rides.find(x=>x.id===id);if(!r)return V.rides();const live
   return head(live?'Booked ride':r.state==='done'?'Finished ride':'Canceled ride','rides')+`<div class="wrap">
   ${live?`<span class="soon">${until(r.at)}</span>`:''}<div class="clock" style="margin-top:10px">${clock(r.at)}</div><p class="big">${esc(names(r))}</p><p class="mute">${dayName(r.at)}</p>
   ${r.state==='cancel'?`<p class="hot"><b>Canceled by ${r.cancel.who==='driver'?'Driver':'Rider'} on ${fShort(r.cancel.at)}</b>${r.cancel.reason?': '+esc(r.cancel.reason):''}</p>`:''}
-  <div class="card">${way(r)}${trip(r)?`<p><b>${trip(r)}</b></p>`:''}${r.note?`<p><b>Ride note:</b> ${esc(r.note)}</p>`:''}${live?toPick(r):''}${toDrop(r)}</div>${live?tripCard(r):''}
-  <div id="map" data-id="${i}"></div>${ringCard(r)}
+  <div class="card">${way(r)}${trip(r)?`<p><b>${trip(r)}</b></p>`:''}${r.note?`<p><b>Ride note:</b> ${esc(r.note)}</p>`:''}${live?toPick(r):''}${toDrop(r)}</div>
+  ${ringCard(r)}
   <div class="card"><h2>${r.shares.length>1?'Riders':'Rider'}</h2>${r.shares.map(h=>{const p=rider(h.rider);return `<button class="item" data-go="person-${esc(p.id)}"><span class="av">${initials(p.name)}</span><span><b>${esc(p.name)}</b><span class="sub">${esc(p.phone)||'No phone number saved'}</span>${p.notes?`<span class="sub">${esc(p.notes)}</span>`:''}</span>${ic('next')}</button><div class="two">${p.phone?`<a class="btn" href="${tel(p.phone)}">${ic('call')}Call</a><button data-a="textbox" data-id="${i}" data-r="${esc(p.id)}">${ic('text')}Text</button>`:`<button data-a="editperson" data-id="${esc(p.id)}" style="grid-column:1/-1">${ic('plus')}Add Phone Number</button>`}</div>`}).join('')}</div>
   <div class="card"><h2>Payment</h2>${payLines(r)}</div>
   ${live?`<button class="main" data-a="done" data-id="${i}">${ic('check')}Ride Done</button><div class="two"><button data-go="edit-${i}">Change Ride</button><button class="red" data-a="cancel" data-id="${i}">Cancel Ride</button></div>`
@@ -453,136 +447,23 @@ let install=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();i
 const installCard=()=>native||framed||standalone()||!/^http/.test(location.protocol)||!(iphone||android)?'':`<div class="card"><h2>Put this app on your home screen</h2>${install?'<button class="main" data-a="install">Add to Home Screen</button>':'<button data-go="install">Show Me How</button>'}<p class="sub" style="margin:8px 0 0">${iphone?'Do this before you write rides. On iPhone, the home screen app keeps its own notebook, separate from Safari.':'It then opens like any other app, even with no internet.'}</p></div>`;
 
 /* ---------- first time ---------- */
-const PRIV='No account and no sign-in. Your rides, riders and money are saved only on this phone.';
+const PRIV='No account, no sign-in and no tracking. Everything you write stays on this phone.';
 V.welcome=()=>`<div class="scene">${scene()}<div class="wrap"><h1 style="font-size:2.6rem;display:flex;align-items:center;gap:12px"><span style="width:58px;flex:none;display:block">${LOGO}</span>Faretale</h1><p class="sub" style="font-size:1.05rem;margin-top:8px">Every ride, every rider, every dollar.</p></div></div><div class="wrap"><div class="card lift next"><label for="uname" style="margin-top:0">What should we call you?</label><input id="uname" autocomplete="given-name" autocapitalize="words" maxlength="30" value="${esc(S.set.name)}"><p class="sub" style="margin:10px 0 0">${PRIV}</p><h2>Pick a look</h2>${skinPick()}<button class="main" data-a="start" style="margin-top:20px;min-height:62px">Start</button></div>${installCard()}</div>`;
-/* ---------- places, miles and maps: everything here also works with no internet ---------- */
-const RKEY='ride-notebook-routes',PKEY='ride-notebook-places';let R={},PL={};try{R=JSON.parse(localStorage.getItem(RKEY))||{}}catch{}try{PL=JSON.parse(localStorage.getItem(PKEY))||{}}catch{}
-const keep=(k,o)=>{try{localStorage.setItem(k,JSON.stringify(o))}catch{}};
+/* ---------- miles: typed once, then remembered for the same trip. Nothing is sent anywhere. ---------- */
 const norm=a=>full(a.trim()).toLowerCase().replace(/[.\s]+/g,' ').replace(/\s*,\s*/g,',');
 const rkey=(a,b)=>norm(a)+'|'+norm(b);
-const keepRoute=(k,v)=>{delete R[k];R[k]=v;const l=Object.keys(R);while(l.length>200)delete R[l.shift()];keep(RKEY,R)};
-const canNet=()=>navigator.onLine&&S.set.net&&!framed;
-const known=(a,b)=>{if(!a.trim()||!b.trim())return null;const k=rkey(a,b);if(R[k]&&!R[k].approx)return R[k];const o=S.rides.filter(r=>r.miles&&!r.milesApprox&&rkey(r.from,r.to)===k).sort((x,y)=>byAt(y,x))[0];return o?{mi:o.miles,min:o.mins||0,old:true}:R[k]||null};
-const get=async(u,o={},ms=12000)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{...o,signal:c.signal});if(!r.ok)throw Error('http '+r.status);return await r.json()}finally{clearTimeout(t)}};
+/* things earlier versions kept that are no longer needed */
+try{indexedDB.deleteDatabase('faretale');for(const k of['ride-notebook-routes','ride-notebook-places'])localStorage.removeItem(k)}catch{}
+const known=(a,b)=>{if(!a.trim()||!b.trim())return null;const k=rkey(a,b),back=rkey(b,a),l=S.rides.filter(r=>r.miles).sort((x,y)=>byAt(y,x));return l.find(r=>rkey(r.from,r.to)===k)||l.find(r=>rkey(r.from,r.to)===back)||null};
+let calcMsg='';
+const milesMsg=m=>{calcMsg=m;const e=$('#mm');if(e)e.textContent=m};
+const calc=()=>{if(!F||F.milesUser)return;const k=known(F.from,F.to),e=$('#miles');F.miles=k?String(k.miles):'';F.mins=k&&k.mins||0;if(e)e.value=F.miles;milesMsg(k?'Same trip as before, so the miles are filled in.':'Type the miles once. Next time this trip fills in by itself.');draft()};
 
-/* the street map kept on this phone */
-const idb=(mode,f)=>new Promise((ok,no)=>{const q=indexedDB.open('faretale',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('k',mode),r=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();ok(r.result)};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}});
-let G=null,gState='',gBusy=false;
-const CL={motorway:0,trunk:1,primary:2,secondary:3,tertiary:4,unclassified:5,living_street:6,residential:6},SPEED=[27,21,16,14.5,13,11,9],LINK=12;
-const rad=Math.PI/180,hav=(a,b,c,d)=>{const x=(d-b)*rad*Math.cos((a+c)/2*rad),y=(c-a)*rad;return Math.sqrt(x*x+y*y)*6371008};
-const STW={avenue:'ave',av:'ave',street:'st',road:'rd',drive:'dr',boulevard:'blvd',lane:'ln',court:'ct',place:'pl',parkway:'pkwy',highway:'hwy',circle:'cir',terrace:'ter',trail:'trl',square:'sq',north:'n',south:'s',east:'e',west:'w',northeast:'ne',northwest:'nw',southeast:'se',southwest:'sw',saint:'st'};
-const street=s=>s.toLowerCase().replace(/[.'’]/g,'').replace(/\s+(apt|unit|ste|suite|#).*$/,'').trim().split(/\s+/).map(w=>STW[w]||w).join(' ');
-const bare=s=>s.replace(/^(n|s|e|w|ne|nw|se|sw) /,'').replace(/ (n|s|e|w|ne|nw|se|sw)$/,'');
-/* turn map answers into small number lists */
-const packMap=(ways,nodes,c,box)=>{const idx=new Map(),la=[],lo=[],ws=[0],wn=[],wc=[],wl=[],wo=[],wm=[],names=[''],ni=new Map([['',0]]),areas=[];
-  for(const w of ways.values()){const t=w.tags||{},h=t.highway;
-    if(!h){const p=[];for(const n of w.nodes){const q=nodes.get(n);if(q)p.push(q[0],q[1])}if(p.length>3)areas.push({k:t.leisure?'p':t.waterway?'r':'w',p:Float32Array.from(p)});continue}
-    const l=w.nodes.filter(n=>nodes.has(n));if(l.length<2)continue;
-    for(const n of l){let i=idx.get(n);if(i===undefined){i=la.length;idx.set(n,i);const q=nodes.get(n);la.push(q[0]);lo.push(q[1])}wn.push(i)}ws.push(wn.length);
-    const k=h.replace('_link','');wc.push(CL[k]??6);wl.push(h.endsWith('_link')?1:0);wo.push(t.oneway==='-1'?-1:t.oneway==='yes'||t.oneway==='1'||t.junction==='roundabout'||(k==='motorway'&&t.oneway!=='no')?1:0);
-    const nm=t.name||t.ref||'';if(!ni.has(nm)){ni.set(nm,names.length);names.push(nm)}wm.push(ni.get(nm))}
-  return{v:1,c,box,at:now(),town:S.set.town,lat:Float64Array.from(la),lon:Float64Array.from(lo),ws:Uint32Array.from(ws),wn:Uint32Array.from(wn),wc:Uint8Array.from(wc),wl:Uint8Array.from(wl),wo:Int8Array.from(wo),wm:Uint32Array.from(wm),names,areas}};
-const readyMap=d=>{const N=d.lat.length,W=d.wc.length,deg=new Uint32Array(N+1),par=new Int32Array(N).map((_,i)=>i),root=i=>{while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i};
-  const each=f=>{for(let w=0;w<W;w++)for(let i=d.ws[w];i<d.ws[w+1]-1;i++)f(d.wn[i],d.wn[i+1],w)};
-  each((a,b)=>{deg[a]++;deg[b]++;par[root(a)]=root(b)});
-  const st=new Uint32Array(N+1);for(let i=0;i<N;i++)st[i+1]=st[i]+deg[i];const pos=st.slice(),to=new Uint32Array(st[N]),len=new Float32Array(st[N]),sec=new Float32Array(st[N]),ok=new Uint8Array(st[N]);
-  each((a,b,w)=>{const m=hav(d.lat[a],d.lon[a],d.lat[b],d.lon[b]),s=m/(d.wl[w]?LINK:SPEED[d.wc[w]])*1.2,o=d.wo[w];let p=pos[a]++;to[p]=b;len[p]=m;sec[p]=s;ok[p]=o>=0?1:0;p=pos[b]++;to[p]=a;len[p]=m;sec[p]=s;ok[p]=o<=0?1:0});
-  const size=new Map();for(let i=0;i<N;i++){const r=root(i);size.set(r,(size.get(r)||0)+1)}let main=-1,best=0;for(const[r,n]of size)if(n>best){best=n;main=r}const inMain=new Uint8Array(N);for(let i=0;i<N;i++)inMain[i]=root(i)===main?1:0;
-  const mx=new Float64Array(N),my=new Float64Array(N);for(let i=0;i<N;i++){mx[i]=d.lon[i]/360+.5;my[i]=.5-Math.log(Math.tan(Math.PI/4+d.lat[i]*rad/2))/(2*Math.PI)}
-  const bb=new Float64Array(W*4);for(let w=0;w<W;w++){let a=1,b=1,c=0,e=0;for(let i=d.ws[w];i<d.ws[w+1];i++){const n=d.wn[i];a=Math.min(a,mx[n]);b=Math.min(b,my[n]);c=Math.max(c,mx[n]);e=Math.max(e,my[n])}bb.set([a,b,c,e],w*4)}
-  const by=new Map(),loose=new Map();d.names.forEach((n,i)=>{if(!n)return;const s=street(n),b=bare(s);by.has(s)?by.get(s).push(i):by.set(s,[i]);loose.has(b)?loose.get(b).push(i):loose.set(b,[i])});
-  const areas=d.areas.map(a=>{const p=new Float64Array(a.p.length),q=[1,1,0,0];for(let i=0;i<p.length;i+=2){p[i]=a.p[i+1]/360+.5;p[i+1]=.5-Math.log(Math.tan(Math.PI/4+a.p[i]*rad/2))/(2*Math.PI);q[0]=Math.min(q[0],p[i]);q[1]=Math.min(q[1],p[i+1]);q[2]=Math.max(q[2],p[i]);q[3]=Math.max(q[3],p[i+1])}return{k:a.k,p,q}});
-  return{d,st,to,len,sec,ok,inMain,mx,my,bb,by,loose,ar:areas}};
-const inside=p=>G&&p[0]>=G.d.box[0]&&p[1]>=G.d.box[1]&&p[0]<=G.d.box[2]&&p[1]<=G.d.box[3];
-/* nearest point on a normal street */
-const snap=p=>{const{d,inMain}=G,k=Math.cos(p[0]*rad);let B=Infinity,o=null;for(let w=0;w<d.wc.length;w++){if(d.wc[w]<2&&!d.wl[w]&&d.wc[w]===0)continue;for(let i=d.ws[w];i<d.ws[w+1]-1;i++){const a=d.wn[i],b=d.wn[i+1];if(!inMain[a])continue;const ax=(d.lon[a]-p[1])*k,ay=d.lat[a]-p[0],dx=(d.lon[b]-d.lon[a])*k,dy=d.lat[b]-d.lat[a],q=dx*dx+dy*dy,t=q?Math.max(0,Math.min(1,-(ax*dx+ay*dy)/q)):0,x=ax+t*dx,y=ay+t*dy,s=x*x+y*y;if(s<B){B=s;o={a,b,t,w}}}}
-  if(o){o.L=hav(d.lat[o.a],d.lon[o.a],d.lat[o.b],d.lon[o.b]);o.p=[d.lat[o.a]+(d.lat[o.b]-d.lat[o.a])*o.t,d.lon[o.a]+(d.lon[o.b]-d.lon[o.a])*o.t];o.o=d.wo[o.w]}return o};
-/* quickest way through the saved streets */
-const pathFind=(P,Q,anyWay)=>{const{d,st,to,len,sec,ok}=G,N=d.lat.length,s=snap(P),e=snap(Q);if(!s||!e)return null;
-  if(s.w===e.w&&s.a===e.a&&s.b===e.b){const f=e.t-s.t;if(anyWay||!s.o||f*s.o>=0)return{m:Math.abs(f)*s.L,s:Math.abs(f)*s.L/9,line:[s.p,e.p]}}
-  const T=new Float64Array(N).fill(Infinity),M=new Float64Array(N),pv=new Int32Array(N).fill(-1),h=[],hk=[],H=n=>hav(d.lat[n],d.lon[n],Q[0],Q[1])/30;
-  const push=(n,k)=>{let i=h.length;h.push(n);hk.push(k);while(i){const p=(i-1)>>1;if(hk[p]<=k)break;h[i]=h[p];hk[i]=hk[p];i=p}h[i]=n;hk[i]=k};
-  const pop=()=>{const n=h[0],l=h.pop(),k=hk.pop();if(h.length){let i=0;for(;;){let c=2*i+1;if(c>=h.length)break;if(c+1<h.length&&hk[c+1]<hk[c])c++;if(hk[c]>=k)break;h[i]=h[c];hk[i]=hk[c];i=c}h[i]=l;hk[i]=k}return n};
-  const sp=w=>(d.wl[w]?LINK:SPEED[d.wc[w]])/1.2,seed=(n,m)=>{const t=m/sp(s.w);if(t<T[n]){T[n]=t;M[n]=m;push(n,t+H(n))}};if(anyWay||s.o<=0)seed(s.a,s.t*s.L);if(anyWay||s.o>=0)seed(s.b,(1-s.t)*s.L);
-  const end={};if(anyWay||e.o>=0)end[e.a]=e.t*e.L;if(anyWay||e.o<=0)end[e.b]=(1-e.t)*e.L;let best=Infinity,bn=-1;const done=new Uint8Array(N);
-  while(h.length){if(hk[0]>=best)break;const n=pop();if(done[n])continue;done[n]=1;if(end[n]!==undefined){const t=T[n]+end[n]/sp(e.w);if(t<best){best=t;bn=n}}for(let i=st[n];i<st[n+1];i++){if(!ok[i]&&!anyWay)continue;const u=to[i],t=T[n]+sec[i];if(t<T[u]){T[u]=t;M[u]=M[n]+len[i];pv[u]=n;push(u,t+H(u))}}}
-  if(bn<0)return anyWay?null:pathFind(P,Q,true);const line=[e.p];for(let n=bn;n>=0;n=pv[n])line.push([+d.lat[n].toFixed(5),+d.lon[n].toFixed(5)]);line.push(s.p);line.reverse();return{m:M[bn]+end[bn],s:best,line}};
-/* where an address probably is, from the saved streets and addresses found before */
-const guess=a=>{if(!G)return null;const m=a.split(',')[0].trim().match(/^(\d+)\S*\s+(.+)$/),s=street(m?m[2]:a.split(',')[0]),ids=G.by.get(s)||G.loose.get(bare(s));if(!ids)return null;const set=new Set(ids),pts=[];for(let w=0;w<G.d.wc.length;w++)if(set.has(G.d.wm[w]))for(let i=G.d.ws[w];i<G.d.ws[w+1];i++)pts.push(G.d.wn[i]);if(!pts.length)return null;
-  const near=(x,y)=>pts.reduce((b,n)=>{const q=hav(G.d.lat[n],G.d.lon[n],x,y);return q<b[0]?[q,n]:b},[Infinity,0])[1];let n;
-  if(m){const no=+m[1],kn=[];for(const[k,p]of Object.entries(PL)){const q=k.split(',')[0].match(/^(\d+)\S*\s+(.+)$/);if(q&&street(q[2])===s)kn.push([+q[1],p])}kn.sort((x,y)=>Math.abs(x[0]-no)-Math.abs(y[0]-no));if(kn.length>1&&kn[0][0]!==kn[1][0]){const[x,y]=kn,f=Math.max(-1,Math.min(2,(no-x[0])/(y[0]-x[0])));n=near(x[1][0]+(y[1][0]-x[1][0])*f,x[1][1]+(y[1][1]-x[1][1])*f)}else if(kn.length)n=near(kn[0][1][0],kn[0][1][1])}
-  if(n===undefined){const la=pts.map(i=>G.d.lat[i]).sort((x,y)=>x-y),lo=pts.map(i=>G.d.lon[i]).sort((x,y)=>x-y);n=near(la[la.length>>1],lo[lo.length>>1])}return[G.d.lat[n],G.d.lon[n]]};
-
-let geoN=0,lastGeo=0;const geoWait={};window.__geo=(id,o)=>{geoWait[id]?.(o);delete geoWait[id]};
-const lookUp=async a=>{let p=null;if(native)p=await new Promise(ok=>{const id='g'+ ++geoN;geoWait[id]=ok;setTimeout(()=>window.__geo(id,null),9000);native.geocode(id,full(a))});
-  if(!p){const w=lastGeo+1100-Date.now();if(w>0)await new Promise(ok=>setTimeout(ok,w));lastGeo=Date.now();const l=await get('https://nominatim.openstreetmap.org/search?format=jsonv2&limit=1&countrycodes=us&q='+encodeURIComponent(full(a)));if(!l[0])return null;p=[+l[0].lat,+l[0].lon]}return p};
-const find=async a=>{const k=norm(a);if(PL[k])return{p:PL[k]};let miss=false;if(canNet())try{const p=await lookUp(a);if(p){PL[k]=p;keep(PKEY,PL);return{p}}miss=true}catch{}
-  const g=guess(a);if(g)return{p:g,approx:true};const e=Error(miss||G?'address':'offline');e.a=a;throw e};
-const route=async(a,b)=>{const k=rkey(a,b);if(R[k]&&!(R[k].approx&&canNet()))return R[k];const A=await find(a),B=await find(b),x=A.p,y=B.p,approx=!!(A.approx||B.approx);let v=null;
-  if(canNet()&&!approx){const q=`/route/v1/driving/${x[1]},${x[0]};${y[1]},${y[0]}?overview=simplified&geometries=geojson`;for(const h of['https://router.project-osrm.org','https://routing.openstreetmap.de/routed-car'])if(!v)try{const t=(await get(h+q,{},6000)).routes?.[0];if(t)v={m:t.distance,s:t.duration,line:t.geometry.coordinates.map(c=>[+c[1].toFixed(5),+c[0].toFixed(5)])}}catch{}}
-  if(!v&&inside(x)&&inside(y))v=pathFind(x,y);if(!v)throw Error(G?'route':'offline');
-  const o={mi:Math.max(.1,Math.round(v.m/160.9344)/10),min:Math.max(1,Math.round(v.s/60)),a:x,b:y,line:v.line};if(approx)o.approx=1;keepRoute(k,o);return o};
-
-/* get the street map once */
-const OV=['https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter'],MILES=9;let gParts={};
-const gSay=t=>{gState=t;const e=$('#gs');if(e)e.textContent=t};
-const getMap=async()=>{if(gBusy||!canNet())return;gBusy=true;render();try{gSay('Finding '+S.set.town+'…');const c=await lookUp(S.set.town);if(!c)throw Error('town');const dy=MILES/69,dx=MILES/(69.17*Math.cos(c[0]*rad)),ways=new Map(),nodes=new Map();let i=0;
-    for(const[a,b]of[[-1,-1],[-1,0],[0,-1],[0,0]]){gSay(`Getting streets, part ${++i} of 4. Keep this page open.`);const bx=[c[0]+a*dy,c[1]+b*dx,c[0]+(a+1)*dy,c[1]+(b+1)*dx].map(v=>v.toFixed(5)),q=`[out:json][timeout:60][maxsize:268435456][bbox:${bx}];(way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street)(_link)?$"];way["natural"="water"];way["waterway"="river"];way["leisure"="park"];);out body;>;out skel qt;`;let j=gParts[bx]||null;
-      /* the free map service is often busy: wait a little longer each time, and keep the parts that came */
-      for(let n=0;!j&&n<20;n++){if(!canNet())throw Error('net');if(n)gSay(`Part ${i} of 4. The map service is busy, trying again (${n+1} of 20). Keep this page open.`);try{j=await get(OV[n%OV.length],{method:'POST',body:new URLSearchParams({data:q})},90000);if((j.remark&&/error|timed out/i.test(j.remark))||!j.elements?.length)j=null}catch{}if(!j)await new Promise(ok=>setTimeout(ok,Math.min(30000,4000+n*3000)))}
-      if(!j)throw Error('net');gParts[bx]=j;for(const e of j.elements)if(e.type==='way')ways.set(e.id,e);else if(e.type==='node')nodes.set(e.id,[e.lat,e.lon])}
-    gSay('Saving on this phone…');await new Promise(ok=>setTimeout(ok,50));const d=packMap(ways,nodes,c,[c[0]-dy,c[1]-dx,c[0]+dy,c[1]+dx]);if(d.wc.length<50)throw Error('empty');await idb('readwrite',s=>s.put(d,'map'));G=readyMap(d);gParts={};gSay('');tried.clear();toast('The map is saved. It now works with no internet.',false);fillMiles()}
-  catch(e){gSay(e.message==='town'?'Your home town was not found. Check it below.':e.message==='net'||e.message==='empty'?'The map service is very busy right now. Press the button again in a few minutes. It goes on from where it stopped.':'The map could not be saved on this phone.')}finally{gBusy=false;render()}};
-const loadMap=async()=>{try{const d=await idb('readonly',s=>s.get('map'));if(d?.v===1){G=readyMap(d);fillMiles();if($('#map')||location.hash==='#set-map')render()}}catch{}};
-const dropMap=()=>ask('Remove the saved map?','Maps and new miles will need internet again. Your rides are not touched.','Yes, Remove',async()=>{try{await idb('readwrite',s=>s.delete('map'))}catch{}G=null;render()},'red');
-
-/* miles in the ride form */
-let calcT=0,calcN=0,calcMsg='',calcFix=[];
-const milesMsg=(m,fix=[])=>{calcMsg=m;calcFix=fix;const e=$('#mm'),f=$('#mf');if(e)e.textContent=m;if(f)f.innerHTML=fixBtns()};
-const fixBtns=()=>window.L&&(G||canNet())?calcFix.map(k=>`<button data-a="spot" data-k="${k}">Show the ${k==='from'?'Pickup':'Drop-off'} on the Map</button>`).join(''):'';
-const setMiles=(v,m)=>{F.miles=String(v.mi);F.mins=v.min;F.approx=!!v.approx;const e=$('#miles');if(e)e.value=F.miles;milesMsg(m||`${v.approx?'About ':''}${v.mi} miles${v.min?`, ${v.approx?'':'about '}${v.min} min drive`:''}. ${v.approx?'Estimated from the saved map. Show the exact spot to make it right, or it will be corrected when there is internet.':'Worked out from the two addresses.'}${v.mi>100?' That is far. Please check both addresses.':''}`,v.approx?['from','to'].filter(k=>!PL[norm(F[k])]):[]);draft()};
-const calc=(wait=1200)=>{clearTimeout(calcT);const n=++calcN;if(!F||F.milesUser)return;const a=F.from,b=F.to;if(a.trim().length<5||b.trim().length<5){milesMsg('Miles fill in by themselves after you write both addresses.');return}
-  const k=known(a,b),same='Same trip as before, so the miles are filled in.';if(k&&!k.approx&&(!k.old||!canNet())){setMiles(k,k.old?same:'');return}
-  if(framed){milesMsg('This preview cannot reach the map service. In the installed app the miles fill in by themselves. Type them here for now.');return}
-  if(!canNet()&&!G){milesMsg('No map is saved on this phone yet, so please type the miles. You can get the map in Setup.');return}
-  milesMsg('Working out the miles…');calcT=setTimeout(async()=>{try{const v=await route(a,b);if(n===calcN&&F&&!F.milesUser)setMiles(v)}catch(e){if(n!==calcN||!F)return;if(k)setMiles(k,same);else if(e.message==='address')milesMsg(`“${e.a.trim()}” was not found. Check the spelling, show it on the map, or type the miles.`,[norm(e.a)===norm(a)?'from':'to']);else milesMsg('Could not work out the miles now. The app will try again later, or type them.')}},wait)};
-const tried=new Set();let filling=false;
-const fillMiles=async()=>{if(filling||framed||!(canNet()||G))return;filling=true;try{for(const r of S.rides.filter(r=>r.state!=='cancel'&&!r.milesUser&&!r.gps&&(!r.miles||(r.milesApprox&&canNet()))&&!tried.has(r.id)).slice(0,10)){tried.add(r.id);try{const v=await route(r.from,r.to),x=S.rides.find(y=>y.id===r.id);if(x&&!x.milesUser&&!x.gps&&(!x.miles||!v.approx)&&rkey(x.from,x.to)===rkey(r.from,r.to)){x.miles=v.mi;x.mins=v.min;x.milesApprox=!!v.approx;save();if(calm()||(location.hash==='#ride-'+r.id&&!dlg.open&&!alarmBox.open))render()}}catch{}}}finally{filling=false}};
-addEventListener('online',()=>{tried.clear();fillMiles();if(F)calc(0)});
-
-/* drawing the saved map */
-let Vec=null;const vecLayer=()=>{Vec=Vec||L.GridLayer.extend({createTile(c){const r=Math.min(2,devicePixelRatio||1),e=document.createElement('canvas');e.width=e.height=256*r;const x=e.getContext('2d');x.scale(r,r);x.fillStyle='#f4f2ec';x.fillRect(0,0,256,256);if(!G)return e;
-  const{d,mx,my,bb,ar}=G,z=c.z,sc=256*2**z,ox=c.x*256,oy=c.y*256,q=8/sc,x0=ox/sc-q,y0=oy/sc-q,x1=(ox+256)/sc+q,y1=(oy+256)/sc+q,hit=(a,i)=>a[i]<=x1&&a[i+2]>=x0&&a[i+1]<=y1&&a[i+3]>=y0;x.lineJoin=x.lineCap='round';
-  for(const k of['p','w','r'])for(const a of ar){if(a.k!==k||!hit(a.q,0))continue;x.beginPath();for(let i=0;i<a.p.length;i+=2)x.lineTo(a.p[i]*sc-ox,a.p[i+1]*sc-oy);if(k==='r'){x.strokeStyle='#a8d3e6';x.lineWidth=Math.max(2,2**(z-12));x.stroke()}else{x.fillStyle=k==='p'?'#cfe5c0':'#a8d3e6';x.fill()}}
-  const vis=[];for(let w=0;w<d.wc.length;w++)if(hit(bb,w*4)&&(z>=13||d.wc[w]<5))vis.push(w);vis.sort((a,b)=>d.wc[b]-d.wc[a]);const wide=w=>Math.max(1,[7,6,5,4.4,3.6,2.6,2.4][d.wc[w]]*(d.wl[w]?.6:1)*1.45**(z-15)),line=w=>{x.beginPath();for(let i=d.ws[w];i<d.ws[w+1];i++){const n=d.wn[i];x.lineTo(mx[n]*sc-ox,my[n]*sc-oy)}x.stroke()};
-  x.strokeStyle='#c9c3b4';if(z>=13)for(const w of vis){x.lineWidth=wide(w)+2;line(w)}for(const w of vis){x.strokeStyle=d.wc[w]===0?'#eda35c':d.wc[w]<3?'#ffd27a':d.wc[w]===3?'#ffe9b0':z>=13?'#ffffff':'#d8d2c4';x.lineWidth=wide(w);line(w)}
-  if(z>=14){x.font='600 12px Figtree,sans-serif';x.textAlign='center';x.textBaseline='middle';const seen=new Set();for(const w of vis.reverse()){const nm=d.names[d.wm[w]];if(!nm||seen.has(nm)||(z<16&&d.wc[w]>4))continue;let B=0,o=null;for(let i=d.ws[w];i<d.ws[w+1]-1;i++){const a=d.wn[i],b=d.wn[i+1],ax=mx[a]*sc-ox,ay=my[a]*sc-oy,bx=mx[b]*sc-ox,by=my[b]*sc-oy,cx=(ax+bx)/2,cy=(ay+by)/2,l=Math.hypot(bx-ax,by-ay);if(l>B&&cx>20&&cx<236&&cy>10&&cy<246){B=l;o=[cx,cy,Math.atan2(by-ay,bx-ax)]}}
-    const tw=x.measureText(nm).width;if(!o||B<tw*.6)continue;seen.add(nm);x.save();x.translate(o[0],o[1]);x.rotate(Math.abs(o[2])>Math.PI/2?o[2]+Math.PI:o[2]);x.lineWidth=3.5;x.strokeStyle='#fff';x.strokeText(nm,0,0);x.fillStyle='#3a3a36';x.fillText(nm,0,0);x.restore()}}
-  return e}});return new Vec({maxZoom:19,attribution:'© OpenStreetMap, saved on this phone'})};
-const baseMap=m=>{const v=()=>{if(G)vecLayer().addTo(m)};if(!canNet()){v();return}let bad=0;const t=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(m);t.on('tileerror',()=>{if(++bad===3&&G&&t._map){t.remove();v()}})};
-const pin=(m,p,t,c)=>L.marker(p,{icon:L.divIcon({className:'pin '+c,html:t,iconSize:[30,30]})}).addTo(m);
-let map=null;
-const drawMap=async()=>{const e=$('#map');if(map){map.remove();map=null}if(!e)return;const r=S.rides.find(x=>x.id===e.dataset.id);if(!r)return;
-  const none=t=>{e.className='nomap';e.innerHTML=`<p style="margin:0">${t}</p>`};
-  if(!window.L){none('The route map shows here in the installed app. Use the directions buttons to open the route now.');return}
-  let v=R[rkey(r.from,r.to)];if(!v&&!canNet()&&!G){none('No map is saved on this phone yet. Get it once in Setup, then it works with no internet.');return}
-  if(!v){e.className='nomap';e.textContent='Finding the route…';try{v=await route(r.from,r.to)}catch{if(e.isConnected)none('Could not find this route on the map. Check the addresses.');return}if(!e.isConnected||map)return}
-  e.className='';e.textContent='';map=L.map(e,{scrollWheelZoom:false});baseMap(map);const l=L.polyline(v.line,{color:'#073f44',weight:6}).addTo(map);pin(map,v.a,'A','');pin(map,v.b,'B','b');map.fitBounds(l.getBounds().extend(v.a).extend(v.b),{padding:[34,34]})};
-/* tap the map to say exactly where an address is */
-let spot=null;
-const openSpot=k=>{const a=F[k],p=PL[norm(a)]||guess(a)||G?.d.c||Object.values(PL)[0]||[41.6528,-83.5379];box(`<h2>Tap the exact spot</h2><p>${esc(a)}</p><div id="smap" style="height:min(52vh,420px);border-radius:var(--brad);overflow:hidden"></div><button class="main" data-a="spotok">Save This Spot</button>${CLOSE}`);const m=L.map($('#smap')).setView(p,guess(a)||PL[norm(a)]?16:12);baseMap(m);spot={k,a,m,p:null,mk:null};const put=q=>{spot.p=[+q.lat.toFixed(5),+q.lng.toFixed(5)];if(spot.mk)spot.mk.setLatLng(q);else spot.mk=pin(m,q,k==='from'?'A':'B',k==='from'?'':'b')};if(PL[norm(a)]||guess(a))put({lat:p[0],lng:p[1]});m.on('click',e=>put(e.latlng));setTimeout(()=>m.invalidateSize(),60)};
-const saveSpot=()=>{if(!spot?.p){toast('Tap the map first.',false);return}PL[norm(spot.a)]=spot.p;keep(PKEY,PL);for(const k of Object.keys(R))if(k.split('|').includes(norm(spot.a)))delete R[k];keep(RKEY,R);spot.m.remove();spot=null;dlg.close();F.milesUser=false;calc(0)};
-
-/* ---------- counting real miles with the phone's GPS ---------- */
-let watch=0,awake=null;
-const hasGps=()=>!framed&&'geolocation'in navigator&&(location.protocol==='https:'||location.hostname==='localhost');
-const tripMi=()=>Math.round((S.trip?.m||0)/160.9344)/10;
-const stayOn=async()=>{try{if(S.trip&&!awake&&document.visibilityState==='visible'){awake=await navigator.wakeLock.request('screen');awake.addEventListener('release',()=>awake=null)}}catch{}};
-const onPos=g=>{const t=S.trip;if(!t)return;const{latitude:a,longitude:b,accuracy:c}=g.coords,at=g.timestamp||Date.now();if(c>70)return;if(!t.last){t.last=[a,b,at];save();return}const m=hav(t.last[0],t.last[1],a,b),s=(at-t.last[2])/1000;if(m<Math.max(12,c*.6)||s<=0||m/s>55)return;
-  let add=m;if(s>40&&m>250){const p=inside([a,b])&&inside(t.last)?pathFind(t.last,[a,b]):null;add=p?Math.max(m,Math.min(p.m,m*3)):m*1.25;t.gap=(t.gap||0)+add}t.m+=add;t.last=[a,b,at];save();for(const e of document.querySelectorAll('[data-odo]'))e.textContent=tripMi()};
-const runTrip=()=>{if(!S.trip||!hasGps()||watch)return;watch=navigator.geolocation.watchPosition(onPos,e=>{if(e.code===1){S.trip=null;stopTrip();save();render();toast('The phone did not allow location, so miles come from the addresses.',false)}},{enableHighAccuracy:true,maximumAge:2000,timeout:60000});stayOn()};
-const stopTrip=()=>{if(watch)navigator.geolocation.clearWatch(watch);watch=0;awake?.release?.();awake=null};
-const tripCard=r=>!hasGps()||r.state!=='sched'?'':S.trip?.id===r.id?`<div class="card odo"><span class="sub">Ride started at ${fTime(S.trip.at)}</span><div class="tot"><span data-odo>${tripMi()}</span> <small>miles</small></div><p class="sub" style="margin:6px 0 0">Counted by GPS. Keep this app open for the best count. If you switch to Maps, the gap is filled in for you.</p><button class="main" data-a="done" data-id="${esc(r.id)}">${ic('check')}Ride Done</button><button data-a="notrip">Stop Counting</button></div>`:S.trip?'':`<button data-a="trip" data-id="${esc(r.id)}">${ic('play')}Start Ride, Count Miles</button>`;
+/* ---------- a second copy on the phone, used only if the first one is ever lost ---------- */
+const safe=(mode,f)=>new Promise((ok,no)=>{const q=indexedDB.open('faretale-safe',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>no(q.error);q.onsuccess=()=>{const t=q.result.transaction('k',mode),r=f(t.objectStore('k'));t.oncomplete=()=>{q.result.close();ok(r.result)};t.onerror=t.onabort=()=>{q.result.close();no(t.error)}}});
+let safeT=0;const keepSafe=t=>{clearTimeout(safeT);safeT=setTimeout(()=>safe('readwrite',s=>s.put(t,'copy')).catch(()=>{}),250)};
+const bringBack=async()=>{try{const t=await safe('readonly',s=>s.get('copy'));if(!t){if(S.saved)keepSafe(JSON.stringify(S));return}const o=JSON.parse(t);if((o.saved||0)>(S.saved||0)){const n=fix(o);if(n){S=n;save();look();render();if(S.rides.length)toast('Your notebook was brought back from the safe copy.',false)}}}catch{}};
+const backupCard=()=>{if(S.practice||S.rides.filter(counts).length<3)return '';const d=S.set.backed,late=!d||d<addDays(today(),-14);return !late||(S.set.backLater&&S.set.backLater>today())?'':`<div class="card"><h2>Keep your notebook safe</h2><p class="mute">${d?`Your last backup was ${fShort(d)}.`:'You have not saved a backup yet.'} It protects you if the phone is lost or broken.</p><button class="main" data-a="backup">Save a Backup File</button><button data-a="backlater">Later</button></div>`};
 /* ---------- PDF made on the phone, no internet needed ---------- */
 const AFM=['278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584','278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584'].map(s=>s.split(' ').map(Number));
 const plain=s=>String(s??'').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/[–—]/g,'-').replace(/→/g,'to').replace(/[\u202f\u2009]/g,' ').normalize('NFC').replace(/[^\n\x20-\x7e\xa1-\xff]/g,c=>{const d=c.normalize('NFD').replace(/[̀-ͯ]/g,'');return /^[\x20-\x7e]+$/.test(d)?d:'?'});
@@ -658,29 +539,25 @@ V.recaps=()=>{const f=(k,l)=>l.map(y=>[y,recapData(k,y)]).filter(v=>v[1].n).map(
 
 /* ---------- setup, sorted into pages ---------- */
 const tg=(k,t,p)=>`<div class="row" style="align-items:center"><span><b>${t}</b>${p?`<small>${p}</small>`:''}</span><button class="${S.set[k]?'on':''} sw" role="switch" aria-checked="${!!S.set[k]}" aria-label="${t}" data-a="flip" data-k="${k}"><i></i></button></div>`;
-const mapLine=()=>G?`${G.d.town}, ${G.d.wc.length.toLocaleString('en-US')} streets saved`:'No offline map yet';
 V.setup=()=>{const s=noticeState(),row=(g,i,t,v)=>`<button class="item" data-go="${g}"><span class="ico">${ic(i)}</span><span><b>${t}</b><span class="sub">${v}</span></span>${ic('next')}</button>`;
   return head('Setup','home')+`<div class="wrap"><button class="me" data-go="set-you"><span class="av">${S.set.name?initials(S.set.name):ic('people')}</span><span><b>${esc(S.set.name)||'Add your name'}</b><span class="sub">Saved only on this phone</span></span>${ic('next')}</button>
-  <h2>Driving</h2><div class="card list">${row('set-remind','bell','Reminders',`${S.set.mins.map(m=>m===60?'1 hour':m+' min').join(', ')||'None'}. ${esc(S.set.tune)}${native&&s!=='on'?'. Turned off':''}`)}${row('set-map','pin','Map and miles',esc(mapLine()))}</div>
+  <h2>Driving</h2><div class="card list">${row('set-remind','bell','Reminders',`${S.set.mins.map(m=>m===60?'1 hour':m+' min').join(', ')||'None'}. ${esc(S.set.tune)}${native&&s!=='on'?'. Turned off':''}`)}</div>
   <h2>App</h2><div class="card list">${row('set-look','brush','Look and animations',`${SKINS[S.set.skin]?.[0]||'Harbor'}, ${{normal:'normal',large:'large',huge:'extra large'}[S.set.size]} text`)}${native||standalone()?'':row('install','down','Put on home screen','Android and iPhone')}${row('set-data','lock','Backup and privacy','Save a copy, or start over')}</div>
   <p class="sub" style="text-align:center;margin-top:26px"><span style="display:block;width:56px;margin:0 auto 8px">${LOGO}</span>Faretale<br><span id="status"></span></p></div>`};
-V.set={you:()=>head('You','setup')+`<div class="wrap"><div class="card"><label for="uname2" style="margin-top:0">Your name</label><input id="uname2" maxlength="30" autocapitalize="words" value="${esc(S.set.name)}"><label for="town">Home town</label><input id="town" value="${esc(S.set.town)}"><p class="sub" style="margin:8px 0 0">Used when you write an address without a city, and for the saved map.</p></div><div class="card"><h2>Weekly goal</h2><p>${S.set.goal?`You want to collect ${usd(S.set.goal)} each week.`:'No goal yet.'}</p><button data-a="goal">${S.set.goal?'Change Goal':'Set a Goal'}</button></div></div>`,
+V.set={you:()=>head('You','setup')+`<div class="wrap"><div class="card"><label for="uname2" style="margin-top:0">Your name</label><input id="uname2" maxlength="30" autocapitalize="words" value="${esc(S.set.name)}"><label for="town">Home town</label><input id="town" value="${esc(S.set.town)}"><p class="sub" style="margin:8px 0 0">Used for directions when you write an address without a city.</p></div><div class="card"><h2>Directions open in</h2><div class="two">${[['google','Google Maps'],['apple','Apple Maps']].map(([k,t])=>`<button class="${S.set.maps===k?'on':''}" aria-pressed="${S.set.maps===k}" data-a="maps" data-m="${k}">${t}</button>`).join('')}</div></div><div class="card"><h2>Weekly goal</h2><p>${S.set.goal?`You want to collect ${usd(S.set.goal)} each week.`:'No goal yet.'}</p><button data-a="goal">${S.set.goal?'Change Goal':'Set a Goal'}</button></div></div>`,
  look:()=>head('Look','setup')+`<div class="wrap"><div class="card"><h2>Theme</h2>${skinPick()}${modePick()}</div><div class="card"><h2>Text size</h2><div class="three">${[['normal','Normal'],['large','Large'],['huge','Extra large']].map(([k,t])=>`<button class="${S.set.size===k?'on':''}" aria-pressed="${S.set.size===k}" data-a="size" data-k="${k}">${t}</button>`).join('')}</div></div><div class="card"><h2>Animations</h2>${tg('anim','Show animations','For money, finished rides and new rides')}${tg('sfx','Sounds','Short sounds with them')}</div></div>`,
  remind:()=>{const s=noticeState(),M=[[60,'1 hour'],[30,'30 min'],[15,'15 min'],[5,'5 min']];return head('Reminders','setup')+`<div class="wrap"><div class="card"><h2>When to ring</h2><p class="mute">Before each pickup. Pick one or more.</p><div class="four">${M.map(([m,t])=>`<button class="${S.set.mins.includes(m)?'on':''}" aria-pressed="${S.set.mins.includes(m)}" data-a="mins" data-m="${m}">${t}</button>`).join('')}</div></div>
   <div class="card"><h2>Tune</h2><select id="tune" aria-label="Tune">${Object.keys(TUNES).map(k=>`<option ${k===S.set.tune?'selected':''}>${k}</option>`).join('')}</select><button data-a="play">Play This Tune</button></div>
   <div class="card"><h2>On this phone</h2>${s==='on'?'<p><b>Phone reminders are on.</b></p>':s==='none'?'':`<button class="main" data-a="perm">${ic('bell')}Turn On Phone Reminders</button>`}<button class="main" data-a="test">Test Reminder</button><p class="mute" style="margin:14px 0 0">${native?'Your phone rings even when this app is closed and there is no internet. The tune uses your alarm volume, so keep that turned up.':'This tune plays while the app is open. To ring with the app closed, send rides to your phone calendar.'}</p>${native?'':`<button data-a="icsall">Add All Booked Rides to Phone Calendar</button>${iphone||framed?`<button data-go="clock">${S.set.clock?'iPhone Clock Is Connected':'Connect the iPhone Clock'}</button>`:''}`}</div></div>`},
- map:()=>head('Map and miles','setup')+`<div class="wrap"><div class="card"><h2>Map with no internet</h2>${G?`<p><b>${esc(G.d.town)}</b> and about ${MILES} miles around it, ${G.d.wc.length.toLocaleString('en-US')} streets. Saved ${fShort(G.d.at)}.</p><p class="mute">Maps, miles and drive times now work with no internet.</p>`:'<p>Save the streets around your home town one time. After that, maps, miles and drive times work with no internet.</p>'}<p id="gs" class="hot" role="status">${esc(gState)}</p>${framed?'<p class="mute">The map can be saved in the installed app, not in this preview.</p>':gBusy?'<button disabled>Getting the Map…</button>':`<button class="${G?'':'main'}" data-a="getmap">${G?'Get It Again':'Get the Map for '+esc(S.set.town)}</button>${G?'<button class="red" data-a="dropmap">Remove Saved Map</button>':'<p class="sub" style="margin:8px 0 0">Use Wi-Fi. It can take a few minutes.</p>'}`}</div>
-  <div class="card"><h2>Directions open in</h2><div class="two">${[['google','Google Maps'],['apple','Apple Maps']].map(([k,t])=>`<button class="${S.set.maps===k?'on':''}" aria-pressed="${S.set.maps===k}" data-a="maps" data-m="${k}">${t}</button>`).join('')}</div><p class="sub" style="margin:12px 0 0">For spoken directions with no internet, also save your area inside Google Maps or Apple Maps.</p></div>
-  <div class="card">${tg('net','Look up addresses online','Sends only the two addresses to a map service. With this off, nothing leaves this phone.')}</div></div>`,
- data:()=>head('Backup and privacy','setup')+`<div class="wrap"><div class="card"><h2>Privacy</h2><p>${PRIV}</p>${link('https://github.com/madanp4/faretale/blob/main/PRIVACY.md','Read the Privacy Policy')}</div><div class="card"><h2>Backup</h2><p class="mute">Save everything in one file. Use it if you change or lose your phone.</p><button class="main" data-a="backup">Save a Backup File</button><button data-a="pick">Bring Back a Backup File</button><input type="file" id="file" accept=".json,application/json" hidden></div>${S.rides.length||S.riders.length?'<div class="card"><h2>Start over</h2><p class="mute">Erases every ride, rider, payment and remembered address. Your name and settings stay.</p><button class="red" data-a="erase">Erase Everything</button></div>':''}</div>`};
+ data:()=>head('Backup and privacy','setup')+`<div class="wrap"><div class="card"><h2>Privacy</h2><p>${PRIV}</p>${link('https://github.com/madanp4/faretale/blob/main/PRIVACY.md','Read the Privacy Policy')}</div><div class="card"><h2>Backup</h2><p class="mute">Save everything in one file. Use it if you change or lose your phone.</p><p><b>${S.set.backed?`Last backup: ${fShort(S.set.backed)}`:'No backup saved yet'}</b></p><button class="main" data-a="backup">Save a Backup File</button><button data-a="pick">Bring Back a Backup File</button><input type="file" id="file" accept=".json,application/json" hidden></div>${S.rides.length||S.riders.length?'<div class="card"><h2>Start over</h2><p class="mute">Erases every ride, rider and payment. Your name and settings stay.</p><button class="red" data-a="erase">Erase Everything</button></div>':''}</div>`};
 V.install=()=>{const li=l=>l.map((t,i)=>`<div class="tip"><span><b>${i+1}</b></span><div><p style="margin-top:9px;color:inherit;font-size:1rem">${t}</p></div></div>`).join(''),A=`<div class="card"><h2>Android</h2>${install?'<button class="main" data-a="install">Install Faretale</button>':li(['Open this app in Chrome.','Tap the three dots at the top right.','Tap “Add to Home screen”, then “Install”.'])}</div>`,I=`<div class="card"><h2>iPhone</h2>${li(['Open this app in Safari.','Tap the Share button, the square with an arrow.','Tap “Add to Home Screen”, then “Add”.'])}<p class="sub" style="margin:10px 0 0">Do this before you write rides. On iPhone, the home screen app keeps its own notebook, separate from Safari.</p></div>`;return head('Put on home screen','setup')+`<div class="wrap">${framed?'<div class="card"><p style="margin:0"><b>This is the preview page.</b> Installing works from the app’s own web address, not from here.</p></div>':''}${iphone?I+A:A+I}<p class="mute">After that it opens like any other app, even with no internet.</p></div>`};
 /* ---------- ride form ---------- */
 let F=null;
 const newF=o=>({id:'',riders:[{name:'',phone:''}],date:today(),time:'',from:'',to:'',miles:'',mins:0,milesUser:false,fare:'',split:'even',custom:[],payer:0,how:[],note:'',...o});
 const draft=()=>{if(F&&!F.id)try{localStorage.setItem(DKEY,JSON.stringify(F))}catch{}};
 const oldDraft=()=>{let d=null;try{d=JSON.parse(localStorage.getItem(DKEY))}catch{}return newF(d&&Array.isArray(d.riders)?d:{})};
-const clearDraft=()=>{clearTimeout(calcT);calcN++;calcMsg='';F=null;try{localStorage.removeItem(DKEY)}catch{}};
-const fromRide=(r,again)=>newF({id:again?'':r.id,riders:r.shares.map(h=>({name:rider(h.rider).name,phone:''})),date:again?today():r.at.slice(0,10),time:again?'':r.at.slice(11,16),from:r.from,to:r.to,miles:r.miles||'',mins:r.mins||0,milesUser:!!(r.milesUser||r.gps),approx:!!r.milesApprox,...(again&&r.state==='cancel'?{}:{fare:total(r)?(total(r)/100).toFixed(2):'',split:r.split||'even',custom:r.shares.map(h=>(h.amt/100).toFixed(2)),payer:r.payer||0}),how:again?[]:r.shares.map(howIs),note:again?'':r.note||''});
+const clearDraft=()=>{calcMsg='';F=null;try{localStorage.removeItem(DKEY)}catch{}};
+const fromRide=(r,again)=>newF({id:again?'':r.id,riders:r.shares.map(h=>({name:rider(h.rider).name,phone:''})),date:again?today():r.at.slice(0,10),time:again?'':r.at.slice(11,16),from:r.from,to:r.to,miles:r.miles||'',mins:r.mins||0,milesUser:!!r.miles&&!again,...(again&&r.state==='cancel'?{}:{fare:total(r)?(total(r)/100).toFixed(2):'',split:r.split||'even',custom:r.shares.map(h=>(h.amt/100).toFixed(2)),payer:r.payer||0}),how:again?[]:r.shares.map(howIs),note:again?'':r.note||''});
 const amounts=()=>{const n=F.riders.length,t=cents(F.fare);if(n===1)return[t];if(F.split==='custom')return F.riders.map((_,i)=>cents(F.custom[i]));if(F.split==='one')return F.riders.map((_,i)=>i===F.payer?t:0);return splitEven(t,n)};
 const freeFor=name=>{const r=findName(name);if(!r)return 0;const old=F.id&&S.rides.find(x=>x.id===F.id),h=old&&shareOf(old,r.id);return Math.max(0,avail(r.id)+(h?h.credit:0))};
 const howOf=i=>F.how[i]||(freeFor(F.riders[i].name)>0?'advance':'tab');
@@ -698,7 +575,7 @@ const payPart=()=>{const am=amounts(),n=F.riders.length,nm=i=>esc(F.riders[i].na
      :`<label for="how${i}">Payment from ${nm(i)}</label><select id="how${i}" data-f="how" data-i="${i}">${HOW.map(([k,t])=>`<option value="${k}" ${how===k?'selected':''}>${t}</option>`).join('')}</select>${note}`}).join('');
   return h};
 const pastNote=()=>F.date&&F.time&&`${F.date}T${F.time}`<now()&&(!F.id||S.rides.find(r=>r.id===F.id)?.state!=='sched')?'<p style="margin:12px 0 0"><b>This time has already passed. It will be saved as a finished ride.</b></p>':'';
-const milesPart=()=>`<label for="miles">Miles</label><input id="miles" inputmode="decimal" data-f="miles" value="${esc(F.miles)}" placeholder="Fills in by itself"><p class="sub" id="mm" role="status" style="margin:8px 0 0">${esc(calcMsg)}</p><div id="mf">${fixBtns()}</div>${F.milesUser?'<button data-a="automiles">Work Out Miles for Me</button>':''}`;
+const milesPart=()=>`<label for="miles">Miles</label><input id="miles" inputmode="decimal" data-f="miles" value="${esc(F.miles)}" placeholder="How many miles?"><p class="sub" id="mm" role="status" style="margin:8px 0 0">${esc(calcMsg)}</p>${F.milesUser&&known(F.from,F.to)?'<button data-a="automiles">Use Miles From Last Time</button>':''}`;
 V.form=()=>{const n=F.riders.length;return head(F.id?'Change ride':'New ride','x')+`<div class="wrap">
   <div class="card"><h2>Who is riding?</h2>${F.riders.map((r,i)=>`<label for="nm${i}">${n>1?`Rider ${i+1} name`:'Passenger name'}</label><input id="nm${i}" data-f="name" data-i="${i}" value="${esc(r.name)}" autocomplete="off" autocapitalize="words"><div id="sg${i}">${suggest(i)}</div>${n>1?`<button class="red" data-a="rmrider" data-i="${i}">Take Off Rider ${i+1}</button>`:''}`).join('')}
   ${n<6?`<button data-a="addrider">${ic('plus')}Add Another Rider (Shared Ride)</button>`:'<p style="margin-top:12px">6 riders is the most for one ride.</p>'}</div>
@@ -720,7 +597,7 @@ const commit=()=>{const old=F.id&&S.rides.find(r=>r.id===F.id),at=`${F.date}T${F
     for(const a of[f.from.trim(),f.to.trim()])if(!ppl[0].addrs.some(x=>x.toLowerCase()===a.toLowerCase()))ppl[0].addrs.push(a);
     const hows=f.riders.map((x,i)=>f.how[i]||(avail(ppl[i].id)>0?'advance':'tab'));
     S.rides=S.rides.filter(r=>r.id!==id);
-    const past=at<now(),when=past?at:now(),ride={id,at,from:f.from.trim(),to:f.to.trim(),miles:num(f.miles),mins:num(f.miles)?f.mins||0:0,milesUser:!!f.milesUser&&num(f.miles)>0,milesApprox:!!f.approx&&!f.milesUser,split:f.riders.length>1?f.split:'even',payer:f.payer,note:f.note.trim(),state:old?(at>now()?'sched':old.state):past?'done':'sched',shares:[]};
+    const past=at<now(),when=past?at:now(),ride={id,at,from:f.from.trim(),to:f.to.trim(),miles:num(f.miles),mins:num(f.miles)?f.mins||0:0,milesUser:!!f.milesUser&&num(f.miles)>0,split:f.riders.length>1?f.split:'even',payer:f.payer,note:f.note.trim(),state:old?(at>now()?'sched':old.state):past?'done':'sched',shares:[]};
     ride.shares=ppl.map((p,i)=>{const o=old&&shareOf(old,p.id),h={rider:p.id,amt:am[i],credit:0,method:null,paidAt:null,creditAt:null};
       if(o&&howIs(o)===hows[i]&&o.amt===h.amt&&hows[i]!=='advance')return o;
       if(o&&o.method&&o.method===hows[i]){h.credit=Math.min(o.credit,h.amt);h.creditAt=o.creditAt;pay(h,hows[i],o.paidAt)}
@@ -754,7 +631,7 @@ let live=[];const quiet=()=>{for(const o of live)try{o.stop()}catch{}live=[]};
 const chime=()=>{if(!ac)return;quiet();for(const[f,at,d]of TUNES[S.set.tune]||Object.values(TUNES)[0])for(const[m,v]of[[1,.5],[2,.14],[3,.06]]){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+.05+at;o.frequency.value=f*m;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05);live.push(o)}};
 /* on, off (blocked), ask, none (this browser cannot) */
 const noticeState=()=>native?native.noticeState():framed||!('Notification'in window)?'none':{granted:'on',denied:'off',default:'ask'}[Notification.permission];
-window.__notice=()=>{if((calm()||location.hash==='#setup')&&!dlg.open)render();plan();check();fillMiles()};
+window.__notice=()=>{if((calm()||location.hash==='#setup')&&!dlg.open)render();plan();check()};
 const notice=async(t,b,tag)=>{if(native)return;try{if(!('Notification'in window)||Notification.permission!=='granted')return;const o={body:b,tag,icon:'icon-192.png',requireInteraction:true,vibrate:[400,200,400]};const reg=swReady&&await navigator.serviceWorker.ready;if(reg)await reg.showNotification(t,o);else new Notification(t,o)}catch{}};
 const tuneId=()=>Math.max(0,Object.keys(TUNES).indexOf(S.set.tune));
 /* hand every coming reminder to the phone itself, so it rings with the app closed */
@@ -804,13 +681,12 @@ const A={
   step(e){const W=per==='week',l=W?weeks():months(),c=W?(wk||l[0]):(mo||l[0]),v=l[Math.min(l.length-1,Math.max(0,l.indexOf(c)+ +e.dataset.n))];if(W)wk=v;else mo=v;render()},
   automiles(){F.milesUser=false;F.miles='';F.mins=0;draft();render();calc(0)},
   play(){unlock();chime()},
-  getmap(){getMap()},dropmap(){dropMap()},nomap(){S.set.nomap=true;save();render()},spot(e){openSpot(e.dataset.k)},spotok(){saveSpot()},
-  trip(e){S.trip={id:e.dataset.id,at:now(),m:0,last:null};save();runTrip();render()},notrip(){S.trip=null;stopTrip();save();render()},
+  backlater(){S.set.backLater=addDays(today(),3);save();render()},
   async pdf(){const p=makePdf();if(await give(p.name,p.blob,'application/pdf'))toast('PDF saved.',false)},
   recap(e){unlock();recapOpen(e.dataset.k,e.dataset.y)},rclose(){rbox().close()},rplay(){recapGo(0)},async rsave(){const b=await recapPic(rc.x);if(await give(`faretale-${rc?.x.word||'recap'}.png`,b,'image/png'))toast('Picture saved.',false)},
   start(){const e=$('#uname'),n=e?e.value.trim().replace(/\s+/g,' '):'';S.set.name=n.slice(0,30);S.set.welcomed=true;save();go('home',true)},
   skin(e){const n=$('#uname');if(n)S.set.name=n.value.trim();S.set.skin=e.dataset.k;save();look();render()},mode(e){S.set.mode=e.dataset.k;save();look();render()},size(e){S.set.size=e.dataset.k;save();look();render()},
-  flip(e){const k=e.dataset.k;S.set[k]=!S.set[k];save();render();if(k==='net'&&S.set.net)fillMiles()},
+  flip(e){const k=e.dataset.k;S.set[k]=!S.set[k];save();render();},
   goal(){box(`<h2>Weekly goal</h2><p>How much do you want to collect each week?</p><label for="gamt">Amount ($)</label><input id="gamt" inputmode="decimal" value="${S.set.goal?S.set.goal/100:''}"><button class="main" data-a="dogoal">Save Goal</button>${S.set.goal?'<button data-a="dogoal" data-k="none">Remove Goal</button>':''}${CLOSE}`)},
   dogoal(e){S.set.goal=e.dataset.k?0:cents($('#gamt').value);save();dlg.close();render()},
   icsall(){return sendCal(sched().filter(r=>r.at>now()))},
@@ -825,7 +701,7 @@ const A={
   again(e){const r=byId(e);clearDraft();F=fromRide(r,true);go('new');calc(0)},
   bookfor(e){clearDraft();F=newF({riders:[{name:rider(e.dataset.id).name,phone:''}]});go('new')},
   practice(){S=practice();undoStack=[];save();render();scrollTo(0,0)},
-  erase(){ask(S.practice?'Erase the practice people?':'Erase the whole notebook?',S.practice?'This gives you a clean, empty notebook. Anything you added while practicing is erased too.':'Every ride, person and payment will be erased. Save a backup file first if you may want them again.','Yes, Erase Everything',()=>{const set=S.set;clearDraft();change('Everything is erased.',()=>{S=blank();S.set=set;R={};PL={};keep(RKEY,R);keep(PKEY,PL);stopTrip()},true);go('home',true)},'red')},
+  erase(){ask(S.practice?'Erase the practice people?':'Erase the whole notebook?',S.practice?'This gives you a clean, empty notebook. Anything you added while practicing is erased too.':'Every ride, person and payment will be erased. Save a backup file first if you may want them again.','Yes, Erase Everything',()=>{const set=S.set;clearDraft();change('Everything is erased.',()=>{S=blank();S.set=set},true);go('home',true)},'red')},
   mins(e){const m=+e.dataset.m,l=S.set.mins;S.set.mins=l.includes(m)?l.filter(x=>x!==m):[...l,m].sort((a,b)=>b-a);save();render()},
   maps(e){S.set.maps=e.dataset.m;save();render()},
   async perm(){if(native){native.askNotice();return}try{await Notification.requestPermission()}catch{}render()},
@@ -854,12 +730,12 @@ const A={
   delride(e){const r=byId(e);ask('Delete this ride?',`${esc(names(r))}, ${fShort(r.at)} at ${fTime(r.at)}. It will be gone from all counts and money. Only do this if it was written by mistake.`,'Yes, Delete Ride',()=>{change('Ride deleted.',()=>{S.rides=S.rides.filter(x=>x.id!==r.id)});clearDraft();go('rides',true)},'red')},
   /* ride done */
   done(e){const r=byId(e),one=r.shares.length===1,noFare=!total(r);
-    box(`<h2>Ride Done</h2><p><b>${esc(names(r))}</b><br>${fShort(r.at)}, ${fTime(r.at)}</p><label for="dmi">Miles driven</label><input id="dmi" inputmode="decimal" value="${S.trip?.id===r.id&&tripMi()?tripMi():r.miles||''}">${S.trip?.id===r.id&&tripMi()?`<p class="sub" style="margin:8px 0 0">Counted by GPS${(S.trip.gap||0)>S.trip.m*.3?', with some parts filled in':''}. The address route is ${r.miles||'not known'}${r.miles?' miles':''}.</p>`:''}
+    box(`<h2>Ride Done</h2><p><b>${esc(names(r))}</b><br>${fShort(r.at)}, ${fTime(r.at)}</p><label for="dmi">Miles driven</label><input id="dmi" inputmode="decimal" value="${r.miles||''}">
     ${one&&noFare?`<label for="dfare">Fare amount ($)</label><input id="dfare" inputmode="decimal">`:noFare?'<p style="margin-top:12px">No fare is set. Press Change Ride later to add it.</p>':''}
     ${r.shares.map((h,i)=>due(h)>0||(one&&noFare)?`<label for="dh${i}">${one?`Payment${h.amt?` (${usd(due(h))})`:''}`:`${esc(rider(h.rider).name)} pays ${usd(due(h))}`}</label><select id="dh${i}">${HOW.filter(([k])=>k!=='advance'||avail(h.rider)>0).map(([k,t])=>`<option value="${k}" ${k===(avail(h.rider)>0?'advance':'tab')?'selected':''}>${k==='advance'?`Use Advance Money (${usd(avail(h.rider))} left)`:t}</option>`).join('')}</select>`:h.amt?`<p style="margin-top:12px">${esc(rider(h.rider).name)}: ${payText(h,r)}</p>`:'').join('')}
     <button class="main" data-a="dodone" data-id="${esc(r.id)}" style="margin-top:20px">Save, Ride Is Done</button>${CLOSE}`)},
-  dodone(e){const id=e.dataset.id,mi=$('#dmi').value,gps=S.trip?.id===id&&num(mi)===tripMi(),fare=$('#dfare')?.value,hows=S.rides.find(r=>r.id===id).shares.map((_,i)=>$('#dh'+i)?.value);dlg.close();
-    if(S.trip?.id===id){S.trip=null;stopTrip()}change('Ride marked done.',()=>{const r=S.rides.find(x=>x.id===id);r.state='done';if(gps){r.gps=true;r.milesUser=false;r.milesApprox=false;r.miles=num(mi)}else if(num(mi)!==r.miles){r.miles=num(mi);r.milesUser=r.miles>0}if(fare!=null)r.shares[0].amt=cents(fare);r.shares.forEach((h,i)=>{if(hows[i]&&h.amt)pay(h,hows[i],now())})})},
+  dodone(e){const id=e.dataset.id,mi=$('#dmi').value,fare=$('#dfare')?.value,hows=S.rides.find(r=>r.id===id).shares.map((_,i)=>$('#dh'+i)?.value);dlg.close();
+    change('Ride marked done.',()=>{const r=S.rides.find(x=>x.id===id);r.state='done';if(num(mi)!==r.miles){r.miles=num(mi);r.milesUser=r.miles>0}if(fare!=null)r.shares[0].amt=cents(fare);r.shares.forEach((h,i)=>{if(hows[i]&&h.amt)pay(h,hows[i],now())})})},
   /* cancel */
   cancel(e){C={id:e.dataset.id,who:'rider',reason:'',feeOn:'no',fee:'',pay:'',back:'advance'};cancelBox()},
   cset(e){grabC();C[e.dataset.g]=e.dataset.k;const y=dlg.scrollTop;cancelBox();dlg.scrollTop=y},
@@ -889,7 +765,7 @@ const A={
   print(){if(native)native.print('');else window.print()},
   async copy(){try{await navigator.clipboard.writeText(summary());toast('Copied. You can paste it in a message.',false)}catch{A.show()}},
   show(){box(`<pre>${esc(summary())}</pre>${CLOSE}`)},
-  async backup(){if(await give(`faretale-backup-${today()}.json`,JSON.stringify(S),'application/json'))toast('Backup file made.',false)},
+  async backup(){if(await give(`faretale-backup-${today()}.json`,JSON.stringify(S),'application/json')){S.set.backed=today();save();render();toast('Backup file made. Keep it somewhere safe, like your email.',false)}},
   pick(){$('#file').click()}
 };
 const RE=/^(person|edit|ride)-(.+)$/;
@@ -904,11 +780,11 @@ const render=()=>{let h=location.hash.slice(1)||'home';const m=RE.exec(h),act=do
   else{tab='home';html=V.home()}
   const form=hello||h==='new'||m?.[1]==='edit';if(!form&&F?.id)F=null;
   $('nav').hidden=form;view.innerHTML=html;status();for(const b of document.querySelectorAll('nav [data-go]')){const on=b.dataset.go===tab;b.className=on?'on':'';on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')}
-  drawMap();if(act&&view.querySelector('#'+CSS.escape(act)))$('#'+CSS.escape(act)).focus({preventScroll:true})};
+  if(act&&view.querySelector('#'+CSS.escape(act)))$('#'+CSS.escape(act)).focus({preventScroll:true})};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-go]');if(!b)return;if(b.dataset.go){$('#toast').hidden=true;go(b.dataset.go);if(dlg.open)dlg.close()}else A[b.dataset.a]?.(b)});
 document.addEventListener('input',e=>{const t=e.target,f=t.dataset.f;if(t.id==='q'){q=t.value;$('#plist').innerHTML=peopleList();return}if(!f||!F)return;const i=+t.dataset.i;
   if(f==='name'){F.riders[i].name=t.value;$('#sg'+i).innerHTML=suggest(i)}else if(f==='phone')F.riders[i].phone=t.value;else if(f==='how')F.how[i]=t.value;else if(f==='custom')F.custom[i]=t.value;else if(f==='payer')F.payer=+t.value;else F[f]=t.value;
-  if(f==='miles'){const was=F.milesUser;F.milesUser=t.value.trim()!=='';F.mins=0;calcN++;clearTimeout(calcT);milesMsg(F.milesUser?'You typed the miles.':'');if(!was&&F.milesUser){draft();$('#mm').insertAdjacentHTML('afterend','<button data-a="automiles">Work Out Miles for Me</button>')}}
+  if(f==='miles'){const was=F.milesUser;F.milesUser=t.value.trim()!=='';F.mins=0;milesMsg(F.milesUser?'You typed the miles. This trip is remembered for next time.':'');if(!was&&F.milesUser&&known(F.from,F.to)){draft();$('#mm').insertAdjacentHTML('afterend','<button data-a="automiles">Work Out Miles for Me</button>')}}
   if(f==='from'||f==='to'){if(!F.milesUser){F.miles='';F.mins=0;const e=$('#miles');if(e)e.value=''}calc()}
   draft();if(f!=='phone'&&f!=='note')part();$('#how'+i)&&f==='how'&&$('#how'+i).focus()});
 document.addEventListener('change',e=>{const t=e.target;if(t.id==='per'){if(per==='week')wk=t.value;else mo=t.value;render()}if(t.id==='tune'){S.set.tune=t.value;save();unlock();chime()}if(t.id==='town'){S.set.town=t.value.trim();save()}if(t.id==='uname2'){S.set.name=t.value.trim().replace(/\s+/g,' ');S.set.welcomed=true;save()}
@@ -922,7 +798,7 @@ const calm=()=>['home','rides',''].includes(location.hash.slice(1))&&!dlg.open&&
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){if(calm())render();check()}});
 setInterval(check,10000);setInterval(()=>{if(calm())render()},60000);
 
-load();look();status();render();check();plan();loadMap();runTrip();setTimeout(fillMiles,1500);
+load();look();status();render();check();plan();bringBack();
 if('serviceWorker'in navigator&&!framed&&/^http/.test(location.protocol)&&document.querySelector('link[rel=manifest]')){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{swReady=true;status()}).catch(()=>{});navigator.storage?.persist?.().catch(()=>{})}
 
 }
