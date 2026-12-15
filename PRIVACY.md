@@ -2,7 +2,7 @@
 
 **Last updated: December 15, 2026**
 
-This policy covers the Faretale web app at https://madanp4.github.io/faretale/ and the Faretale app for Android. Faretale is made by Madan Paudel.
+This policy covers the Faretale web app at https://madanp4.github.io/Faretale/ and the Faretale app for Android. Faretale is made by Madan Paudel.
 
 ## The short version
 
@@ -85,4 +85,4 @@ If this policy changes, the new version will be posted here with a new date.
 
 ## Contact
 
-Questions? [Open an issue on GitHub](https://github.com/madanp4/faretale/issues). Issues are public, so please do not include names, phone numbers or addresses.
+Questions? [Open an issue on GitHub](https://github.com/madanp4/Faretale/issues). Issues are public, so please do not include names, phone numbers or addresses.

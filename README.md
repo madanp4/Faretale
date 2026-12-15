@@ -4,7 +4,7 @@
 
 Faretale is a ride notebook for drivers who give local rides to regular people and take bookings by phone. It keeps the rides, the riders, the miles and the money in one place. It is made with large text and big buttons, so it is easy to use.
 
-**Open the app: https://madanp4.github.io/faretale/**
+**Open the app: https://madanp4.github.io/Faretale/**
 
 ![Four Faretale screens: home, a rider's account, money for the week, and a monthly recap](preview.png)
 
@@ -67,7 +67,7 @@ Read the full [Privacy Policy](PRIVACY.md).
 
 ## Help
 
-Found a problem? [Open an issue](https://github.com/madanp4/faretale/issues). Issues are public, so please leave out names, phone numbers and addresses of riders.
+Found a problem? [Open an issue](https://github.com/madanp4/Faretale/issues). Issues are public, so please leave out names, phone numbers and addresses of riders.
 
 ## Credits
 
